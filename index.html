@@ -1,0 +1,4127 @@
+<!doctype html>
+<html lang="nb" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0b1a" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bevisbok" />
+  <title>Bevisbok</title>
+  <meta name="description" content="Mobilfokusert arbeidsbok for kildekritikk, påstander og regelstyrt bevisstatus." />
+  <meta property="og:title" content="Bevisbok" />
+  <meta property="og:description" content="Mobilfokusert arbeidsbok for kildekritikk, påstander og regelstyrt bevisstatus." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0d0b1a;
+      --surface: #151229;
+      --surface-glass: rgba(21, 18, 41, 0.84);
+      --surface-2: #1d1936;
+      --surface-3: #252044;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f3f1fb;
+      --text-muted: #a6a0c8;
+      --accent: #ff7a2f;
+      --accent-ink: #120b05;
+      --positive: #5fe3c8;
+      --positive-ink: #071e19;
+      --danger: #ff5c6c;
+      --danger-ink: #1f0509;
+      --warning: #f6c453;
+      --warning-ink: #1e1502;
+      --info: #7ab8ff;
+      --info-ink: #06182c;
+      --purple: #c59bff;
+      --purple-ink: #1b0b33;
+      --neutral-badge: #3b355c;
+      --neutral-badge-ink: #ebe8f7;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --font-title: Georgia, "Times New Roman", serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --header-h: 54px;
+      --tabbar-h: 64px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f4fa;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --surface-2: #eceaf5;
+      --surface-3: #e1deef;
+      --border: rgba(13, 11, 26, 0.12);
+      --border-strong: rgba(13, 11, 26, 0.24);
+      --text: #141126;
+      --text-muted: #524c70;
+      --accent: #e05d14;
+      --accent-ink: #ffffff;
+      --positive: #0e8d75;
+      --positive-ink: #ffffff;
+      --danger: #d12c3f;
+      --danger-ink: #ffffff;
+      --warning: #b57606;
+      --warning-ink: #ffffff;
+      --info: #1d63b8;
+      --info-ink: #ffffff;
+      --purple: #6b3bb8;
+      --purple-ink: #ffffff;
+      --neutral-badge: #dcd8ec;
+      --neutral-badge-ink: #1e1a36;
+      --shadow: 0 6px 22px rgba(13, 11, 26, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, .title-serif {
+      font-family: var(--font-title);
+      margin: 0;
+      text-wrap: balance;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      background: var(--bg);
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding-top: var(--safe-top);
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      height: var(--header-h);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 4px 0 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topbar-context {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+      min-width: 0;
+    }
+
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-top: calc(var(--header-h) + var(--safe-top) + 18px);
+      padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 28px);
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Bottom Navigation */
+    .tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding-bottom: var(--safe-bottom);
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid var(--border);
+    }
+
+    .tabbar-inner {
+      height: var(--tabbar-h);
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      min-height: 48px;
+      min-width: 48px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+      transition: color 150ms ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+    }
+
+    .tab-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2.5px;
+      background: var(--accent);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Controls & Buttons (all >= 48px) */
+    button, .btn, input, select, textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+
+    .btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tab-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--positive-ink);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn-danger.armed {
+      background: var(--danger);
+      color: var(--danger-ink);
+      border-color: transparent;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* Form inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .input-row .input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Checkboxes / toggles >= 48px hit area */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 6px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Layout blocks */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h1 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+      border: none;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Grid for desktop responsiveness */
+    @media (min-width: 900px) {
+      .split-desktop {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 20px;
+        align-items: start;
+      }
+    }
+
+    /* Status Badges (color + clear text label, never color alone) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .status-1 { background: var(--neutral-badge); color: var(--neutral-badge-ink); }
+    .status-2 { background: var(--danger); color: var(--danger-ink); }
+    .status-3 { background: var(--purple); color: var(--purple-ink); }
+    .status-4 { background: var(--info); color: var(--info-ink); }
+    .status-5 { background: var(--warning); color: var(--warning-ink); }
+    .status-6 { background: var(--positive); color: var(--positive-ink); }
+
+    /* Interactive list items */
+    .list-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-item:first-child {
+      padding-top: 0;
+    }
+
+    .claim-select-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 4px 0;
+      cursor: pointer;
+      display: block;
+    }
+
+    /* Source text reader box for selecting excerpts */
+    .reader-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      max-height: 280px;
+      overflow-y: auto;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      user-select: text;
+      -webkit-user-select: text;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .reader-para {
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .reader-para:hover {
+      background: var(--surface-3);
+    }
+
+    .quote-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-top: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .strong-mark {
+      background: rgba(246, 196, 83, 0.24);
+      color: inherit;
+      padding: 0 3px;
+      border-radius: 4px;
+      text-decoration: underline;
+      text-decoration-color: var(--warning);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 2px;
+    }
+
+    html[data-theme="light"] .strong-mark {
+      background: rgba(181, 118, 6, 0.16);
+    }
+
+    .strong-warn-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--warning);
+      margin-bottom: 6px;
+    }
+
+    /* Banners & Notices */
+    .notice {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      margin-bottom: 14px;
+    }
+
+    .notice-warn {
+      border-color: var(--warning);
+    }
+
+    .notice-danger {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .notice-ok {
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Segmented sub-tabs (all >= 48px) */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      min-height: 48px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 8px 6px;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    /* Tag-velger (alle knapper >= 48 px, ingen pille-badges) */
+    .tag-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+
+    .tag-btn:active {
+      transform: scale(0.98);
+    }
+
+    .tag-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    .tags-inline {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 4, 12, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      padding-top: calc(16px + var(--safe-top));
+      padding-bottom: calc(16px + var(--safe-bottom));
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.25rem;
+    }
+
+    /* Status summary table */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h2 {
+      color: var(--text);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+
+    .test-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .test-row:last-child {
+      border-bottom: none;
+    }
+
+    .test-tag {
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .test-pass { background: var(--positive); color: var(--positive-ink); }
+    .test-fail { background: var(--danger); color: var(--danger-ink); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div
+          id="app-title"
+          class="brand-title"
+          role="button"
+          tabindex="0"
+          aria-label="Bevisbok. Hold inne for enhetstester."
+        >Bevisbok</div>
+        <div id="topbar-case-name" class="topbar-context">Ingen sak valgt</div>
+      </div>
+    </header>
+
+    <main id="main-view" class="main-content" aria-live="polite"></main>
+
+    <nav class="tabbar" aria-label="Hovedmeny">
+      <div class="tabbar-inner">
+        <button type="button" class="tab-btn active" data-tab="saker" aria-label="Saker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+          </svg>
+          <span>Saker</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="pastander" aria-label="Påstander">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Påstander</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="bevis" aria-label="Bevis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Bevis</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="rapport" aria-label="Rapport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/>
+            <path d="M18 17V9"/>
+            <path d="M13 17V5"/>
+            <path d="M8 17v-3"/>
+          </svg>
+          <span>Rapport</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="innstillinger" aria-label="Innstillinger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Innstillinger</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // =========================================================================
+    // CONFIG - Alle regler, grenseverdier og endepunkter samlet på ett sted
+    // =========================================================================
+    const CONFIG = {
+      // Versjon og lagringsnøkler
+      APP_VERSION: 1,
+      STORAGE_KEY: "bevisbok_v1",
+      KEY_STORAGE_KEY: "bevisbok_key",
+
+      // GLM / Z.ai innstillinger (nøkkel skal ALDRI lagres i CONFIG)
+      GLM_ENDPOINT: "https://api.z.ai/api/paas/v4/chat/completions",
+      GLM_ENDPOINT_CN: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      GLM_MODEL: "glm-5.3", // Beste modell. Reserveliste ved "model not found":
+      GLM_FALLBACK_MODELS: ["glm-4.7", "glm-4.5-flash"],
+      TIMEOUT_MS: 30000,
+      GLM_WARNING_TEXT: "Teksten sendes til Z.ai. Ikke lim inn sensitive personopplysninger.",
+
+      // Regler for statusmotoren
+      // Statusnivåer i stigende styrke:
+      // 1 = Ukjent, 2 = Ubekreftet påstand, 3 = Slutning,
+      // 4 = Observasjon, 5 = Bekreftet av flere, 6 = Verifisert
+      STATUS_LEVELS: {
+        1: { navn: "Ukjent", kort: "Ukjent" },
+        2: { navn: "Ubekreftet påstand", kort: "Ubekreftet" },
+        3: { navn: "Slutning", kort: "Slutning" },
+        4: { navn: "Observasjon", kort: "Observasjon" },
+        5: { navn: "Bekreftet av flere", kort: "Bekreftet av flere" },
+        6: { navn: "Verifisert", kort: "Verifisert" }
+      },
+
+      // Kildetyper som ALDRI teller som primærkilde
+      NON_PRIMARY_SOURCE_TYPES: ["wiki", "blogg", "leverandør"],
+
+      // Minstekrav for Bekreftet av flere (ulike utgivere med lenke og dato)
+      MIN_INDEPENDENT_PUBLISHERS: 2,
+
+      // Minstekrav for Verifisert (primærkilde med lenke, dato og sjekketAvBruker)
+      MIN_VERIFIED_PRIMARY_SOURCES: 1,
+
+      // Minstestatus på støttepåstander for at en slutning skal være gyldig (4 = Observasjon)
+      INFERENCE_MIN_SUPPORT_STATUS: 4,
+
+      // Tillatte typer påstander og kilder
+      CLAIM_TYPES: ["faktapåstand", "tolkning", "normativ", "prediksjon"],
+      SOURCE_TYPES: [
+        { id: "primær", label: "Primærkilde (register, studie, offisielt dokument, original måling)" },
+        { id: "sekundær", label: "Sekundærkilde (avis, fagartikkel, rapport)" },
+        { id: "blogg", label: "Blogg / personlig innlegg (aldri primærkilde)" },
+        { id: "leverandør", label: "Leverandør-nettside (aldri primærkilde)" },
+        { id: "wiki", label: "Wikipedia / oppslagsverk (aldri primærkilde)" },
+        { id: "annet", label: "Annet" }
+      ],
+
+      // Tid for langt trykk på tittelen (ms) for å kjøre enhetstester
+      LONG_PRESS_MS: 650,
+
+      // Ord som indikerer sterkt språk (brukes ved lokalt flagg/markering)
+      STRONG_LANGUAGE_TERMS: [
+        "alltid", "aldri", "bevist", "umulig", "hemmelig", "alle", "ingen", "det er klart at"
+      ],
+
+      // Lokal setningsuttrekker (uten AI / uten nett)
+      AUTO_SPLIT_MIN_CHARS: 18,
+      AUTO_SPLIT_MAX_CANDIDATES: 80,
+
+      // Kjente domener for rask kilderegistrering (bare forslag, brukeren velger fritt)
+      DOMAIN_HINTS: [
+        { match: "lovdata.no", kildetype: "primær", utgiver: "Lovdata" },
+        { match: "regjeringen.no", kildetype: "primær", utgiver: "Regjeringen" },
+        { match: "stortinget.no", kildetype: "primær", utgiver: "Stortinget" },
+        { match: "ssb.no", kildetype: "primær", utgiver: "Statistisk sentralbyrå (SSB)" },
+        { match: "fhi.no", kildetype: "primær", utgiver: "Folkehelseinstituttet (FHI)" },
+        { match: "brreg.no", kildetype: "primær", utgiver: "Brønnøysundregistrene" },
+        { match: "pubmed.ncbi.nlm.nih.gov", kildetype: "primær", utgiver: "PubMed" },
+        { match: "doi.org", kildetype: "primær", utgiver: "Fagfellevurdert DOI" },
+        { match: "who.int", kildetype: "primær", utgiver: "WHO" },
+        { match: "wikipedia.org", kildetype: "wiki", utgiver: "Wikipedia" },
+        { match: "snl.no", kildetype: "sekundær", utgiver: "Store norske leksikon" },
+        { match: "nrk.no", kildetype: "sekundær", utgiver: "NRK" },
+        { match: "aftenposten.no", kildetype: "sekundær", utgiver: "Aftenposten" },
+        { match: "vg.no", kildetype: "sekundær", utgiver: "VG" },
+        { match: "reuters.com", kildetype: "sekundær", utgiver: "Reuters" }
+      ],
+
+      // Foreslåtte tags for rask sortering (brukeren kan også legge til egne)
+      SUGGESTED_TAGS: [
+        "Helse",
+        "Økonomi",
+        "Politikk",
+        "Klima",
+        "Jus",
+        "Tall/Statistikk",
+        "Sitat",
+        "Usikker"
+      ]
+    };
+
+    // =========================================================================
+    // Tilstand & Standardverdier
+    // =========================================================================
+    function createEmptyStore() {
+      return {
+        version: CONFIG.APP_VERSION,
+        tema: "dark",
+        aktivSakId: null,
+        aktivPåstandId: null,
+        saker: [],
+        påstander: [],
+        kilder: [],
+        observasjoner: [],
+        slutninger: [],
+        revisjoner: [],
+        aiInnstillinger: {
+          endepunktType: "intl", // "intl" | "cn"
+          modell: CONFIG.GLM_MODEL,
+          modus: "direkte", // "direkte" | "proxy"
+          proxyUrl: "",
+          huskNøkkel: false
+        }
+      };
+    }
+
+    let store = createEmptyStore();
+    let storageWarning = "";
+    let currentTab = "saker";
+    let currentEvidenceSubTab = "kilder";
+    let showArchivedCases = false;
+    let showArchivedClaims = false;
+    let claimsFilter = "alle"; // "alle" | "ubekreftet" | "dokumentert"
+    let claimsTagFilter = ""; // "" eller valgt tag
+    let selectedCaseDraftTags = [];
+    let selectedClaimDraftTags = [];
+    let selectedSourceDraftTags = [];
+    let selectedObsDraftTags = [];
+    let localCandidates = []; // Setningsforslag trukket ut lokalt uten nett
+    let twoTapArmed = {}; // { actionKey: timestamp }
+    let connectionTestState = { status: "idle", message: "" };
+    let importCandidate = null; // Parsed & validated JSON waiting for 2nd tap
+    let copyFeedbackText = "";
+
+    // =========================================================================
+    // Hjelpefunksjoner: ID, tid, escaping, sanitering, normalisering
+    // =========================================================================
+    function genId(prefix) {
+      const rand = Math.random().toString(36).slice(2, 8);
+      return prefix + "_" + Date.now().toString(36) + "_" + rand;
+    }
+
+    function nowIso() {
+      return new Date().toISOString();
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "Ukjent tid";
+      try {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString("nb-NO", {
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return String(iso);
+      }
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizePublisher(str) {
+      return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function isNonEmpty(str) {
+      return typeof str === "string" && str.trim().length > 0;
+    }
+
+    function buildStrongTermsRegex() {
+      const sorted = [...CONFIG.STRONG_LANGUAGE_TERMS]
+        .sort((a, b) => b.length - a.length)
+        .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      return new RegExp("(^|[^\\p{L}\\p{N}])(" + sorted.join("|") + ")(?=$|[^\\p{L}\\p{N}])", "giu");
+    }
+
+    function findStrongLanguageTerms(text) {
+      const src = String(text || "");
+      if (!src) return [];
+      const re = buildStrongTermsRegex();
+      const found = [];
+      const seen = new Set();
+      let m;
+      while ((m = re.exec(src)) !== null) {
+        const term = m[2].toLowerCase();
+        if (!seen.has(term)) {
+          seen.add(term);
+          found.push(term);
+        }
+      }
+      return found;
+    }
+
+    function detectStrongLanguage(text) {
+      return findStrongLanguageTerms(text).length > 0;
+    }
+
+    function highlightStrongLanguage(text) {
+      const src = String(text || "");
+      if (!src) return "";
+      const re = buildStrongTermsRegex();
+      let out = "";
+      let lastIndex = 0;
+      let m;
+      while ((m = re.exec(src)) !== null) {
+        const prefix = m[1] || "";
+        const word = m[2] || "";
+        const matchStart = m.index;
+        out += esc(src.slice(lastIndex, matchStart + prefix.length));
+        out += `<mark class="strong-mark">${esc(word)}</mark>`;
+        lastIndex = matchStart + prefix.length + word.length;
+      }
+      out += esc(src.slice(lastIndex));
+      return out;
+    }
+
+    // Fjerner eventuelle forekomster av API-nøkkelen fra feilmeldinger
+    function sanitizeSecretText(text) {
+      let out = String(text || "");
+      const activeKey = getApiKey();
+      if (activeKey && activeKey.length >= 4) {
+        out = out.split(activeKey).join("[SKJULT_NØKKEL]");
+      }
+      return out;
+    }
+
+    function todayIsoDate() {
+      try {
+        return new Date().toISOString().slice(0, 10);
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function isSafeHttpUrl(url) {
+      try {
+        const u = new URL(String(url || "").trim());
+        return u.protocol === "http:" || u.protocol === "https:";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function inferSourceHintsFromUrl(url) {
+      try {
+        const u = new URL(String(url || "").trim());
+        const host = u.hostname.toLowerCase().replace(/^www\./, "");
+        for (const h of CONFIG.DOMAIN_HINTS) {
+          if (host === h.match || host.endsWith("." + h.match)) {
+            let hintNote = "";
+            if (h.kildetype === "primær") {
+              hintNote = `Gjenkjent domene (${h.utgiver}). Husk å sjekke innholdet før du merker kilden som sjekket.`;
+            } else if (CONFIG.NON_PRIMARY_SOURCE_TYPES.includes(h.kildetype)) {
+              hintNote = `${h.utgiver} teller aldri som primærkilde.`;
+            }
+            return { kildetype: h.kildetype, utgiver: h.utgiver, hintNote };
+          }
+        }
+        return { kildetype: null, utgiver: host, hintNote: "" };
+      } catch (_) {
+        return { kildetype: null, utgiver: "", hintNote: "" };
+      }
+    }
+
+    function extractLocalClaimCandidates(tekst, existingClaims) {
+      const raw = String(tekst || "");
+      if (!raw.trim()) return [];
+      const existingSet = new Set(
+        (existingClaims || []).map((p) => String(p.utdrag || "").trim().toLowerCase())
+      );
+      const paragraphs = raw.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+      const out = [];
+      const seen = new Set();
+
+      for (const para of paragraphs) {
+        const parts = para.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+        for (const part of parts) {
+          if (part.length < CONFIG.AUTO_SPLIT_MIN_CHARS) continue;
+          const norm = part.toLowerCase();
+          if (seen.has(norm) || existingSet.has(norm)) continue;
+          seen.add(norm);
+          out.push({
+            id: genId("cand"),
+            utdrag: part,
+            formulering: part,
+            type: "faktapåstand",
+            sterktSpråk: detectStrongLanguage(part)
+          });
+          if (out.length >= CONFIG.AUTO_SPLIT_MAX_CANDIDATES) return out;
+        }
+      }
+      return out;
+    }
+
+    function normalizeTagsArray(arr) {
+      if (!Array.isArray(arr)) return [];
+      const out = [];
+      const seen = new Set();
+      for (const raw of arr) {
+        const clean = String(raw == null ? "" : raw).trim().replace(/\s+/g, " ");
+        if (!clean) continue;
+        const key = clean.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(clean);
+      }
+      return out;
+    }
+
+    function parseCustomTagsInput(str) {
+      const parts = String(str || "").split(/[,;]+/);
+      return normalizeTagsArray(parts);
+    }
+
+    function getAllKnownTags() {
+      const collected = [...CONFIG.SUGGESTED_TAGS];
+      const lists = [store.saker, store.påstander, store.kilder, store.observasjoner];
+      lists.forEach((arr) => {
+        (arr || []).forEach((item) => {
+          if (item && Array.isArray(item.tags)) {
+            collected.push(...item.tags);
+          }
+        });
+      });
+      return normalizeTagsArray(collected);
+    }
+
+    function renderTagPickerInnerHtml(selectedTags, pickerId) {
+      const selected = normalizeTagsArray(selectedTags);
+      const selectedLower = new Set(selected.map((t) => t.toLowerCase()));
+      const allTags = normalizeTagsArray([...getAllKnownTags(), ...selected]);
+      return `
+        <div class="tag-grid">
+          ${allTags.map((tag) => {
+            const active = selectedLower.has(tag.toLowerCase());
+            return `<button type="button" class="tag-btn ${active ? "active" : ""}" data-toggle-tag="${esc(tag)}" aria-pressed="${active ? "true" : "false"}">${active ? "✓ " : ""}${esc(tag)}</button>`;
+          }).join("")}
+        </div>
+        <div class="input-row">
+          <input id="${esc(pickerId)}-custom-input" class="input" type="text" placeholder="Ny tag (f.eks. Budsjett, Kommune)…" aria-label="Ny egendefinert tag" />
+          <button type="button" class="btn btn-sm" id="${esc(pickerId)}-add-btn">Legg til tag</button>
+        </div>
+      `;
+    }
+
+    function renderTagPickerHtml(pickerId, selectedTags) {
+      return `<div class="tag-picker" id="${esc(pickerId)}">${renderTagPickerInnerHtml(selectedTags, pickerId)}</div>`;
+    }
+
+    function bindTagPicker(pickerId, getTags, setTags, onChange) {
+      const root = document.getElementById(pickerId);
+      if (!root) return;
+
+      const wire = () => {
+        root.querySelectorAll("[data-toggle-tag]").forEach((btn) => {
+          btn.onclick = () => {
+            const tag = btn.dataset.toggleTag;
+            const current = normalizeTagsArray(getTags());
+            const exists = current.some((t) => t.toLowerCase() === tag.toLowerCase());
+            const next = exists
+              ? current.filter((t) => t.toLowerCase() !== tag.toLowerCase())
+              : normalizeTagsArray([...current, tag]);
+            setTags(next);
+            const draftInput = document.getElementById(pickerId + "-custom-input");
+            const draftVal = draftInput ? draftInput.value : "";
+            root.innerHTML = renderTagPickerInnerHtml(next, pickerId);
+            const restoredInput = document.getElementById(pickerId + "-custom-input");
+            if (restoredInput && draftVal) restoredInput.value = draftVal;
+            wire();
+            if (typeof onChange === "function") onChange(next);
+          };
+        });
+
+        const addBtn = document.getElementById(pickerId + "-add-btn");
+        const customInput = document.getElementById(pickerId + "-custom-input");
+        const commitCustom = () => {
+          if (!customInput) return;
+          const parsed = parseCustomTagsInput(customInput.value);
+          if (parsed.length === 0) return;
+          const next = normalizeTagsArray([...getTags(), ...parsed]);
+          setTags(next);
+          root.innerHTML = renderTagPickerInnerHtml(next, pickerId);
+          wire();
+          if (typeof onChange === "function") onChange(next);
+        };
+        if (addBtn) addBtn.onclick = commitCustom;
+        if (customInput) {
+          customInput.onkeydown = (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              commitCustom();
+            }
+          };
+        }
+      };
+
+      wire();
+    }
+
+    function collectPendingTagsFromPicker(pickerId, currentTags) {
+      const customInput = document.getElementById(pickerId + "-custom-input");
+      const extra = customInput ? parseCustomTagsInput(customInput.value) : [];
+      return normalizeTagsArray([...(currentTags || []), ...extra]);
+    }
+
+    // =========================================================================
+    // SHA-256 (crypto.subtle med ren JS-fallback hvis usikker HTTP-kontekst)
+    // =========================================================================
+    async function computeSha256(text) {
+      const str = String(text == null ? "" : text);
+      try {
+        if (typeof crypto !== "undefined" && crypto.subtle && typeof TextEncoder !== "undefined") {
+          const buf = new TextEncoder().encode(str);
+          const digest = await crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+      } catch (_) {
+        // Fallback til ren JS SHA-256 hvis crypto.subtle feiler
+      }
+      return pureJsSha256(str);
+    }
+
+    function pureJsSha256(ascii) {
+      const bytes = new TextEncoder().encode(ascii);
+      const words = [];
+      for (let i = 0; i < bytes.length; i++) {
+        words[i >> 2] |= bytes[i] << (24 - (i % 4) * 8);
+      }
+      const bitLen = bytes.length * 8;
+      words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
+      words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
+
+      const K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const W = new Array(64);
+      const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+
+      for (let i = 0; i < words.length; i += 16) {
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          if (t < 16) {
+            W[t] = words[i + t] | 0;
+          } else {
+            const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+            const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+            W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+          }
+          const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+          const ch = (e & f) ^ (~e & g);
+          const temp1 = (h + S1 + ch + K[t] + W[t]) | 0;
+          const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + temp1) | 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+        }
+        H = [
+          (H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0,
+          (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0
+        ];
+      }
+      return H.map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
+    }
+
+    // =========================================================================
+    // Lagring (localStorage + sessionStorage) med migrering og try/catch
+    // =========================================================================
+    function migrateAndNormalizeStore(raw) {
+      const base = createEmptyStore();
+      if (!raw || typeof raw !== "object") return base;
+
+      const s = {
+        version: typeof raw.version === "number" ? raw.version : CONFIG.APP_VERSION,
+        tema: raw.tema === "light" ? "light" : "dark",
+        aktivSakId: typeof raw.aktivSakId === "string" ? raw.aktivSakId : null,
+        aktivPåstandId: typeof raw.aktivPåstandId === "string" ? raw.aktivPåstandId : null,
+        saker: Array.isArray(raw.saker) ? raw.saker.map((x) => ({
+          id: String(x && x.id ? x.id : genId("sak")),
+          tittel: String(x && x.tittel ? x.tittel : "Uten tittel"),
+          tekst: String(x && x.tekst ? x.tekst : ""),
+          hash: String(x && x.hash ? x.hash : ""),
+          lengde: typeof (x && x.lengde) === "number" ? x.lengde : String(x && x.tekst ? x.tekst : "").length,
+          opprettet: String(x && x.opprettet ? x.opprettet : nowIso()),
+          endret: String(x && x.endret ? x.endret : (x && x.opprettet ? x.opprettet : nowIso())),
+          tags: normalizeTagsArray(x && x.tags),
+          arkivert: Boolean(x && x.arkivert)
+        })) : [],
+        påstander: Array.isArray(raw.påstander) ? raw.påstander.map((p) => ({
+          id: String(p && p.id ? p.id : genId("pas")),
+          sakId: String(p && p.sakId ? p.sakId : ""),
+          utdrag: String(p && p.utdrag ? p.utdrag : ""),
+          formulering: String(p && p.formulering ? p.formulering : ""),
+          type: CONFIG.CLAIM_TYPES.includes(p && p.type) ? p.type : "faktapåstand",
+          tags: normalizeTagsArray(p && p.tags),
+          sterktSpråk: Boolean(p && p.sterktSpråk),
+          opprinnelse: p && p.opprinnelse === "AI-utkast godkjent" ? "AI-utkast godkjent" : "bruker",
+          opprettet: String(p && p.opprettet ? p.opprettet : nowIso()),
+          arkivert: Boolean(p && p.arkivert)
+        })) : [],
+        kilder: Array.isArray(raw.kilder) ? raw.kilder.map((k) => ({
+          id: String(k && k.id ? k.id : genId("kil")),
+          påstandId: String(k && k.påstandId ? k.påstandId : ""),
+          url: String(k && k.url ? k.url : ""),
+          utgiver: String(k && k.utgiver ? k.utgiver : ""),
+          dato: String(k && k.dato ? k.dato : ""),
+          kildetype: CONFIG.SOURCE_TYPES.some((t) => t.id === (k && k.kildetype)) ? k.kildetype : "annet",
+          tags: normalizeTagsArray(k && k.tags),
+          sjekketAvBruker: Boolean(k && k.sjekketAvBruker),
+          notat: String(k && k.notat ? k.notat : ""),
+          arkivert: Boolean(k && k.arkivert),
+          opprettet: String(k && k.opprettet ? k.opprettet : nowIso())
+        })) : [],
+        observasjoner: Array.isArray(raw.observasjoner) ? raw.observasjoner.map((o) => ({
+          id: String(o && o.id ? o.id : genId("obs")),
+          påstandId: String(o && o.påstandId ? o.påstandId : ""),
+          tidspunkt: String(o && o.tidspunkt ? o.tidspunkt : ""),
+          beskrivelse: String(o && o.beskrivelse ? o.beskrivelse : ""),
+          vedleggNotat: String(o && (o.vedleggNotat || o["vedlegg-notat"]) ? (o.vedleggNotat || o["vedlegg-notat"]) : ""),
+          tags: normalizeTagsArray(o && o.tags),
+          arkivert: Boolean(o && o.arkivert),
+          opprettet: String(o && o.opprettet ? o.opprettet : nowIso())
+        })) : [],
+        slutninger: Array.isArray(raw.slutninger) ? raw.slutninger.map((sl) => ({
+          id: String(sl && sl.id ? sl.id : genId("slu")),
+          påstandId: String(sl && sl.påstandId ? sl.påstandId : ""),
+          støttetAv: Array.isArray(sl && sl.støttetAv) ? sl.støttetAv.map(String) : [],
+          begrunnelse: String(sl && sl.begrunnelse ? sl.begrunnelse : ""),
+          arkivert: Boolean(sl && sl.arkivert),
+          opprettet: String(sl && sl.opprettet ? sl.opprettet : nowIso())
+        })) : [],
+        revisjoner: Array.isArray(raw.revisjoner) ? raw.revisjoner.map((r) => ({
+          id: String(r && r.id ? r.id : genId("rev")),
+          tidspunkt: String(r && r.tidspunkt ? r.tidspunkt : nowIso()),
+          sakId: r && r.sakId ? String(r.sakId) : null,
+          hva: String(r && r.hva ? r.hva : "Endring"),
+          før: r && r.før !== undefined ? r.før : null,
+          etter: r && r.etter !== undefined ? r.etter : null
+        })) : [],
+        aiInnstillinger: {
+          endepunktType: raw.aiInnstillinger && raw.aiInnstillinger.endepunktType === "cn" ? "cn" : "intl",
+          modell: raw.aiInnstillinger && isNonEmpty(raw.aiInnstillinger.modell) ? String(raw.aiInnstillinger.modell) : CONFIG.GLM_MODEL,
+          modus: raw.aiInnstillinger && raw.aiInnstillinger.modus === "proxy" ? "proxy" : "direkte",
+          proxyUrl: raw.aiInnstillinger && typeof raw.aiInnstillinger.proxyUrl === "string" ? raw.aiInnstillinger.proxyUrl : "",
+          huskNøkkel: Boolean(raw.aiInnstillinger && raw.aiInnstillinger.huskNøkkel)
+        }
+      };
+      return s;
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        if (!raw) {
+          store = createEmptyStore();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        store = migrateAndNormalizeStore(parsed);
+        storageWarning = "";
+      } catch (err) {
+        store = createEmptyStore();
+        storageWarning = "Kunne ikke lese lagrede data fra nettleseren. Appen kjører i minnet.";
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(store));
+        storageWarning = "";
+        return true;
+      } catch (err) {
+        storageWarning = "Lagring til nettleseren feilet (full eller blokkert). Endringer beholdes til fanen lukkes.";
+        return false;
+      }
+    }
+
+    // API-nøkkel håndtering: sessionStorage som standard, valgfri localStorage under bevisbok_key
+    function getApiKey() {
+      try {
+        const sess = sessionStorage.getItem(CONFIG.KEY_STORAGE_KEY);
+        if (sess) return sess;
+        if (store.aiInnstillinger && store.aiInnstillinger.huskNøkkel) {
+          return localStorage.getItem(CONFIG.KEY_STORAGE_KEY) || "";
+        }
+        return "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function setApiKey(val, rememberOnDevice) {
+      const clean = String(val || "").trim();
+      try {
+        if (clean) {
+          sessionStorage.setItem(CONFIG.KEY_STORAGE_KEY, clean);
+        } else {
+          sessionStorage.removeItem(CONFIG.KEY_STORAGE_KEY);
+        }
+      } catch (_) {}
+      try {
+        if (rememberOnDevice && clean) {
+          localStorage.setItem(CONFIG.KEY_STORAGE_KEY, clean);
+        } else {
+          localStorage.removeItem(CONFIG.KEY_STORAGE_KEY);
+        }
+      } catch (_) {}
+    }
+
+    function deleteApiKeyEverywhere() {
+      try { sessionStorage.removeItem(CONFIG.KEY_STORAGE_KEY); } catch (_) {}
+      try { localStorage.removeItem(CONFIG.KEY_STORAGE_KEY); } catch (_) {}
+      store.aiInnstillinger.huskNøkkel = false;
+      saveStore();
+    }
+
+    // =========================================================================
+    // Revisjonslogg (append-only: ingenting kan slettes)
+    // =========================================================================
+    function addRevision(sakId, hva, før, etter, targetStore) {
+      const st = targetStore || store;
+      st.revisjoner.unshift({
+        id: genId("rev"),
+        tidspunkt: nowIso(),
+        sakId: sakId || null,
+        hva: String(hva || "Endring"),
+        før: før === undefined ? null : før,
+        etter: etter === undefined ? null : etter
+      });
+    }
+
+    // =========================================================================
+    // Statusmotor (ren regelstyrt funksjon uten bieffekter)
+    // =========================================================================
+    function evaluateClaimStatus(claimId, dataStore, visitedIds) {
+      const st = dataStore || store;
+      const visited = visitedIds ? new Set(visitedIds) : new Set();
+
+      const claim = st.påstander.find((p) => p.id === claimId);
+      if (!claim) {
+        return {
+          level: 1,
+          navn: CONFIG.STATUS_LEVELS[1].navn,
+          hvorfor: "Påstanden finnes ikke i saken.",
+          nesteNivå: "Opprett påstand med utdrag fra teksten."
+        };
+      }
+
+      if (visited.has(claimId)) {
+        return {
+          level: 2,
+          navn: CONFIG.STATUS_LEVELS[2].navn,
+          hvorfor: "Sirkulær slutning oppdaget: en slutning kan ikke støtte seg selv.",
+          nesteNivå: "Fjern sirkelen eller legg inn observasjon/kilde."
+        };
+      }
+      visited.add(claimId);
+
+      const sources = st.kilder.filter((k) => k.påstandId === claimId && !k.arkivert);
+      const observations = st.observasjoner.filter((o) => o.påstandId === claimId && !o.arkivert);
+      const inferences = st.slutninger.filter((sl) => sl.påstandId === claimId && !sl.arkivert);
+
+      // Sjekk primærkilde for nivå 6 (Verifisert)
+      const validPrimarySources = sources.filter((k) => {
+        const isPrimaryType = k.kildetype === "primær" && !CONFIG.NON_PRIMARY_SOURCE_TYPES.includes(k.kildetype);
+        return isPrimaryType && isNonEmpty(k.url) && isNonEmpty(k.dato) && k.sjekketAvBruker === true;
+      });
+
+      // Sjekk uavhengige kilder for nivå 5 (Bekreftet av flere)
+      const qualifiedSources = sources.filter((k) => isNonEmpty(k.url) && isNonEmpty(k.dato) && isNonEmpty(k.utgiver));
+      const uniquePublishers = new Set(qualifiedSources.map((k) => normalizePublisher(k.utgiver)));
+
+      // Sjekk observasjoner for nivå 4 (Observasjon)
+      const validObservations = observations.filter((o) => isNonEmpty(o.tidspunkt) && isNonEmpty(o.beskrivelse));
+
+      // Sjekk slutninger for nivå 3 (Slutning)
+      const activeInferences = inferences.filter((sl) => Array.isArray(sl.støttetAv) && sl.støttetAv.length > 0);
+      let hasInference = activeInferences.length > 0;
+      let validInference = false;
+      let failedSupportReasons = [];
+
+      if (hasInference) {
+        for (const sl of activeInferences) {
+          let allSupportOk = true;
+          for (const supId of sl.støttetAv) {
+            const supClaim = st.påstander.find((p) => p.id === supId && !p.arkivert);
+            if (!supClaim) {
+              allSupportOk = false;
+              failedSupportReasons.push("manglende eller arkivert støttepåstand");
+              continue;
+            }
+            const supRes = evaluateClaimStatus(supId, st, visited);
+            if (supRes.level < CONFIG.INFERENCE_MIN_SUPPORT_STATUS) {
+              allSupportOk = false;
+              failedSupportReasons.push("«" + (supClaim.formulering || supClaim.utdrag).slice(0, 40) + "» har status " + supRes.navn);
+            }
+          }
+          if (allSupportOk) {
+            validInference = true;
+            break;
+          }
+        }
+      }
+
+      // Nivå 6: Verifisert
+      if (validPrimarySources.length >= CONFIG.MIN_VERIFIED_PRIMARY_SOURCES) {
+        return {
+          level: 6,
+          navn: CONFIG.STATUS_LEVELS[6].navn,
+          hvorfor: "Regel 6 oppfylt: minst 1 primærkilde med lenke, dato og markering «jeg har sjekket kilden».",
+          nesteNivå: "Høyeste nivå er nådd."
+        };
+      }
+
+      // Nivå 5: Bekreftet av flere
+      if (uniquePublishers.size >= CONFIG.MIN_INDEPENDENT_PUBLISHERS) {
+        const primaryMissingHint = buildPrimaryMissingHint(sources);
+        return {
+          level: 5,
+          navn: CONFIG.STATUS_LEVELS[5].navn,
+          hvorfor: `Regel 5 oppfylt: ${uniquePublishers.size} uavhengige utgivere med lenke og dato.`,
+          nesteNivå: primaryMissingHint
+        };
+      }
+
+      // Nivå 4: Observasjon
+      if (validObservations.length >= 1) {
+        return {
+          level: 4,
+          navn: CONFIG.STATUS_LEVELS[4].navn,
+          hvorfor: "Regel 4 oppfylt: minst 1 egen observasjon registrert med tidspunkt og beskrivelse.",
+          nesteNivå: "For Bekreftet av flere: legg til minst 2 uavhengige kilder (ulike utgivere) med lenke og dato."
+        };
+      }
+
+      // Regel: En slutning kan aldri bli høyere enn Slutning uten egne bevis.
+      // Nivå 3: Slutning (gyldig)
+      if (hasInference && validInference) {
+        const extraBlogNote = sources.some((k) => k.kildetype === "blogg")
+          ? " (Bloggkilde endrer ikke Slutning uten egne tilstrekkelige bevis.)"
+          : "";
+        return {
+          level: 3,
+          navn: CONFIG.STATUS_LEVELS[3].navn,
+          hvorfor: "Regel 3 oppfylt: følger logisk av støttepåstander som alle har minst status Observasjon." + extraBlogNote,
+          nesteNivå: "For Observasjon: legg til egen måling/observasjon med tidspunkt og beskrivelse, eller legg inn uavhengige kilder."
+        };
+      }
+
+      // Hvis det finnes en slutning, men støttepåstandene ikke oppfyller minst Observasjon:
+      if (hasInference && !validInference) {
+        return {
+          level: 2,
+          navn: CONFIG.STATUS_LEVELS[2].navn,
+          hvorfor: "Regel for slutning: alle støttepåstander må ha minst status Observasjon (" + failedSupportReasons.join("; ") + "). Faller derfor til Ubekreftet.",
+          nesteNivå: "Styrk støttepåstandene til minst Observasjon, eller legg inn egen observasjon eller kilder."
+        };
+      }
+
+      // Nivå 2: Ubekreftet påstand (står i teksten, eller har ufullstendige kilder/observasjoner)
+      if (isNonEmpty(claim.utdrag) || sources.length > 0 || observations.length > 0) {
+        let why = "Regel 2: står i teksten, men har ingen godkjent kilde eller observasjon.";
+        if (sources.length > 0) {
+          const nonPrimary = sources.filter((k) => CONFIG.NON_PRIMARY_SOURCE_TYPES.includes(k.kildetype));
+          const unverifiedPrimary = sources.filter((k) => k.kildetype === "primær");
+          if (unverifiedPrimary.length > 0) {
+            why = "Regel 2/6: primærkilde mangler lenke, dato eller avkrysning for «jeg har sjekket kilden».";
+          } else if (qualifiedSources.length >= 2 && uniquePublishers.size < 2) {
+            why = "Regel 5: to eller flere kilder har samme utgiver og teller derfor som én kilde.";
+          } else if (nonPrimary.length > 0) {
+            why = "Regel 2: Wikipedia, blogger og leverandørsider teller ikke som primærkilde, og det er under 2 uavhengige kilder.";
+          } else {
+            why = "Regel 2: én sekundærkilde eller ufullstendig kilde/observasjon er ikke nok for høyere nivå.";
+          }
+        }
+        return {
+          level: 2,
+          navn: CONFIG.STATUS_LEVELS[2].navn,
+          hvorfor: why,
+          nesteNivå: "For Slutning: koble støttepåstander med status Observasjon+. For Observasjon: legg til tidspunkt og beskrivelse."
+        };
+      }
+
+      // Nivå 1: Ukjent
+      return {
+        level: 1,
+        navn: CONFIG.STATUS_LEVELS[1].navn,
+        hvorfor: "Regel 1: ingen informasjon registrert (verken tekstutdrag, kilde, observasjon eller slutning).",
+        nesteNivå: "Knytt påstanden til et tekstutdrag fra saken, eller legg inn observasjon/kilde."
+      };
+    }
+
+    function buildPrimaryMissingHint(sources) {
+      const hasPrimary = sources.some((k) => k.kildetype === "primær");
+      if (hasPrimary) {
+        return "For Verifisert: sørg for at primærkilden har lenke, dato og «jeg har sjekket kilden» avkrysset.";
+      }
+      return "For Verifisert: legg til minst 1 primærkilde (ikke wiki/blogg/leverandør) med lenke, dato og sjekket-markering.";
+    }
+
+    // =========================================================================
+    // Tema
+    // =========================================================================
+    function applyTheme() {
+      const theme = store.tema === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      const metaTheme = document.getElementById("meta-theme-color");
+      if (metaTheme) {
+        metaTheme.setAttribute("content", theme === "light" ? "#f5f4fa" : "#0d0b1a");
+      }
+    }
+
+    // =========================================================================
+    // Eksport (JSON og Markdown) + Import med validering
+    // =========================================================================
+    function buildSafeExportPayload(sakId) {
+      // Bygger eksportobjekt som ALDRI inkluderer API-nøkkel eller bevisbok_key
+      if (sakId) {
+        const sak = store.saker.find((s) => s.id === sakId);
+        if (!sak) return null;
+        const påstander = store.påstander.filter((p) => p.sakId === sakId);
+        const pIds = new Set(påstander.map((p) => p.id));
+        return {
+          format: "bevisbok-sak",
+          version: CONFIG.APP_VERSION,
+          eksportert: nowIso(),
+          sak: sak,
+          påstander: påstander,
+          kilder: store.kilder.filter((k) => pIds.has(k.påstandId)),
+          observasjoner: store.observasjoner.filter((o) => pIds.has(o.påstandId)),
+          slutninger: store.slutninger.filter((sl) => pIds.has(sl.påstandId)),
+          revisjoner: store.revisjoner.filter((r) => r.sakId === sakId)
+        };
+      }
+      return {
+        format: "bevisbok-full",
+        version: CONFIG.APP_VERSION,
+        eksportert: nowIso(),
+        saker: store.saker,
+        påstander: store.påstander,
+        kilder: store.kilder,
+        observasjoner: store.observasjoner,
+        slutninger: store.slutninger,
+        revisjoner: store.revisjoner
+      };
+    }
+
+    function exportCaseMarkdown(sakId) {
+      const sak = store.saker.find((s) => s.id === sakId);
+      if (!sak) return "";
+      const påstander = store.påstander.filter((p) => p.sakId === sakId && !p.arkivert);
+      const lines = [];
+      lines.push(`# Bevisbok-rapport: ${sak.tittel}`);
+      lines.push("");
+      lines.push(`- Opprettet: ${formatDateTime(sak.opprettet)}`);
+      lines.push(`- Sist endret: ${formatDateTime(sak.endret)}`);
+      if (Array.isArray(sak.tags) && sak.tags.length > 0) {
+        lines.push(`- Tags: ${sak.tags.join(", ")}`);
+      }
+      lines.push(`- Tekstlengde: ${sak.lengde} tegn`);
+      lines.push(`- SHA-256: \`${sak.hash}\``);
+      lines.push("");
+      lines.push("## Oppsummering av statuser");
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+      påstander.forEach((p) => {
+        const res = evaluateClaimStatus(p.id, store);
+        counts[res.level]++;
+      });
+      for (let lvl = 6; lvl >= 1; lvl--) {
+        lines.push(`- ${CONFIG.STATUS_LEVELS[lvl].navn}: ${counts[lvl]}`);
+      }
+      lines.push("");
+      lines.push("## Påstander og bevis");
+      if (påstander.length === 0) {
+        lines.push("_Ingen aktive påstander registrert._");
+      }
+      påstander.forEach((p, idx) => {
+        const res = evaluateClaimStatus(p.id, store);
+        lines.push(`### ${idx + 1}. ${p.formulering || "(Uten formulering)"}`);
+        lines.push(`- **Status:** ${res.navn}`);
+        lines.push(`- **Type:** ${p.type} · **Opprinnelse:** ${p.opprinnelse}`);
+        if (Array.isArray(p.tags) && p.tags.length > 0) {
+          lines.push(`- **Tags:** ${p.tags.join(", ")}`);
+        }
+        lines.push(`- **Hvorfor:** ${res.hvorfor}`);
+        lines.push(`- **Trengs for neste nivå:** ${res.nesteNivå}`);
+        if (p.utdrag) {
+          lines.push(`- **Utdrag fra sak:** «${p.utdrag.replace(/\n/g, " ")}»`);
+        }
+        const kilder = store.kilder.filter((k) => k.påstandId === p.id && !k.arkivert);
+        if (kilder.length > 0) {
+          lines.push("- **Kilder:**");
+          kilder.forEach((k) => {
+            const kTags = Array.isArray(k.tags) && k.tags.length > 0 ? ` [Tags: ${k.tags.join(", ")}]` : "";
+            lines.push(`  - [${k.kildetype}] ${k.utgiver || "Ukjent utgiver"} (${k.dato || "uten dato"}) — ${k.url || "ingen lenke"} ${k.sjekketAvBruker ? "[Sjekket av bruker]" : ""}${kTags}`);
+          });
+        }
+        const obs = store.observasjoner.filter((o) => o.påstandId === p.id && !o.arkivert);
+        if (obs.length > 0) {
+          lines.push("- **Observasjoner:**");
+          obs.forEach((o) => {
+            const oTags = Array.isArray(o.tags) && o.tags.length > 0 ? ` [Tags: ${o.tags.join(", ")}]` : "";
+            lines.push(`  - ${o.tidspunkt || "uten tidspunkt"}: ${o.beskrivelse}${oTags}`);
+          });
+        }
+        const slu = store.slutninger.filter((sl) => sl.påstandId === p.id && !sl.arkivert);
+        if (slu.length > 0) {
+          lines.push("- **Slutninger:**");
+          slu.forEach((sl) => {
+            lines.push(`  - Støttet av ${sl.støttetAv.length} påstand(er): ${sl.begrunnelse || "(uten begrunnelse)"}`);
+          });
+        }
+        lines.push("");
+      });
+      return lines.join("\n");
+    }
+
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function validateImportPayload(obj) {
+      if (!obj || typeof obj !== "object") {
+        return { ok: false, error: "Filen inneholder ikke et gyldig JSON-objekt." };
+      }
+      if (typeof obj.version !== "number" || obj.version > CONFIG.APP_VERSION || obj.version < 1) {
+        return { ok: false, error: `Ugyldig eller ukjent versjon (${String(obj.version)}). Forventet versjon 1.` };
+      }
+      if (obj.format === "bevisbok-full") {
+        if (!Array.isArray(obj.saker) || !Array.isArray(obj.påstander)) {
+          return { ok: false, error: "Full eksport mangler lister for saker eller påstander." };
+        }
+        return { ok: true, mode: "full", data: obj };
+      }
+      if (obj.format === "bevisbok-sak") {
+        if (!obj.sak || typeof obj.sak !== "object" || !obj.sak.id || !Array.isArray(obj.påstander)) {
+          return { ok: false, error: "Sakeksport mangler gyldig saksobjekt eller påstander." };
+        }
+        return { ok: true, mode: "sak", data: obj };
+      }
+      // Tolerer eldre lagringsformat uten format-felt dersom saker-array finnes
+      if (Array.isArray(obj.saker)) {
+        return { ok: true, mode: "full", data: obj };
+      }
+      return { ok: false, error: "Ukjent eksportformat. Filen gjenkjennes ikke som en Bevisbok-eksport." };
+    }
+
+    function applyValidatedImport(validated) {
+      if (validated.mode === "full") {
+        const preservedTheme = store.tema;
+        const preservedAi = { ...store.aiInnstillinger };
+        const migrated = migrateAndNormalizeStore(validated.data);
+        migrated.tema = preservedTheme;
+        migrated.aiInnstillinger = preservedAi;
+        addRevision(null, "Importerte full sikkerhetskopi (JSON)", null, `${migrated.saker.length} saker`, migrated);
+        store = migrated;
+        saveStore();
+        return;
+      }
+      // Importer én sak (legger til / erstatter sak med samme id)
+      const d = validated.data;
+      const incoming = migrateAndNormalizeStore({
+        version: d.version,
+        saker: [d.sak],
+        påstander: d.påstander || [],
+        kilder: d.kilder || [],
+        observasjoner: d.observasjoner || [],
+        slutninger: d.slutninger || [],
+        revisjoner: d.revisjoner || []
+      });
+      const impSak = incoming.saker[0];
+      const existingIdx = store.saker.findIndex((s) => s.id === impSak.id);
+      if (existingIdx >= 0) {
+        store.saker[existingIdx] = impSak;
+        const oldClaimIds = new Set(store.påstander.filter((p) => p.sakId === impSak.id).map((p) => p.id));
+        store.påstander = store.påstander.filter((p) => p.sakId !== impSak.id).concat(incoming.påstander);
+        store.kilder = store.kilder.filter((k) => !oldClaimIds.has(k.påstandId)).concat(incoming.kilder);
+        store.observasjoner = store.observasjoner.filter((o) => !oldClaimIds.has(o.påstandId)).concat(incoming.observasjoner);
+        store.slutninger = store.slutninger.filter((sl) => !oldClaimIds.has(sl.påstandId)).concat(incoming.slutninger);
+      } else {
+        store.saker.unshift(impSak);
+        store.påstander.push(...incoming.påstander);
+        store.kilder.push(...incoming.kilder);
+        store.observasjoner.push(...incoming.observasjoner);
+        store.slutninger.push(...incoming.slutninger);
+      }
+      incoming.revisjoner.forEach((rev) => {
+        if (!store.revisjoner.some((r) => r.id === rev.id)) {
+          store.revisjoner.push(rev);
+        }
+      });
+      store.aktivSakId = impSak.id;
+      store.aktivPåstandId = incoming.påstander[0] ? incoming.påstander[0].id : null;
+      addRevision(impSak.id, "Importerte sak (JSON)", null, impSak.tittel);
+      saveStore();
+    }
+
+    // =========================================================================
+    // GLM Tilkoblingstest (Del 1: fungerende test + automatisk reservemodell)
+    // =========================================================================
+    function getGlmEndpointUrl() {
+      if (store.aiInnstillinger.modus === "proxy") {
+        return (store.aiInnstillinger.proxyUrl || "").trim();
+      }
+      return store.aiInnstillinger.endepunktType === "cn"
+        ? CONFIG.GLM_ENDPOINT_CN
+        : CONFIG.GLM_ENDPOINT;
+    }
+
+    async function testGlmConnection() {
+      const modus = store.aiInnstillinger.modus;
+      const endpoint = getGlmEndpointUrl();
+      const apiKey = getApiKey();
+
+      if (modus === "direkte" && !apiKey) {
+        connectionTestState = { status: "error", message: "Ingen API-nøkkel er lagt inn." };
+        render();
+        return;
+      }
+      if (modus === "proxy" && !endpoint) {
+        connectionTestState = { status: "error", message: "Proxy-URL mangler." };
+        render();
+        return;
+      }
+
+      const preferredModel = (store.aiInnstillinger.modell || CONFIG.GLM_MODEL).trim();
+      const modelQueue = [
+        preferredModel,
+        ...CONFIG.GLM_FALLBACK_MODELS.filter((m) => m !== preferredModel)
+      ];
+
+      connectionTestState = { status: "loading", message: `Tester tilkobling med ${preferredModel}…` };
+      render();
+
+      let lastErrMsg = "";
+      for (let i = 0; i < modelQueue.length; i++) {
+        const modelName = modelQueue[i];
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), CONFIG.TIMEOUT_MS);
+
+        try {
+          const headers = { "Content-Type": "application/json" };
+          if (modus === "direkte") {
+            headers["Authorization"] = "Bearer " + apiKey;
+          }
+          const body = JSON.stringify({
+            model: modelName,
+            messages: [{ role: "user", content: "Svar bare med ordet OK" }],
+            temperature: 0,
+            stream: false
+          });
+
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers,
+            body,
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+
+          if (resp.status === 401) {
+            connectionTestState = { status: "error", message: "Nøkkelen ble avvist." };
+            render();
+            return;
+          }
+          if (resp.status === 429) {
+            connectionTestState = { status: "error", message: "For mange kall. Vent litt." };
+            render();
+            return;
+          }
+
+          const rawText = await resp.text();
+          let data = null;
+          try { data = JSON.parse(rawText); } catch (_) {}
+
+          const apiErrorMsg = data && data.error && data.error.message ? String(data.error.message) : rawText;
+          const isModelNotFound = resp.status === 404 || (
+            !resp.ok && apiErrorMsg.toLowerCase().includes("model")
+          );
+
+          if (isModelNotFound) {
+            lastErrMsg = "Modellen finnes ikke. Prøv neste i listen.";
+            if (i < modelQueue.length - 1) {
+              connectionTestState = {
+                status: "loading",
+                message: `${lastErrMsg} Bytter til ${modelQueue[i + 1]}…`
+              };
+              render();
+              continue;
+            } else {
+              connectionTestState = { status: "error", message: lastErrMsg };
+              render();
+              return;
+            }
+          }
+
+          if (!resp.ok) {
+            connectionTestState = {
+              status: "error",
+              message: sanitizeSecretText(`Feil (${resp.status}): ${apiErrorMsg || "Ukjent svar"}`)
+            };
+            render();
+            return;
+          }
+
+          const reply = data && data.choices && data.choices[0] && data.choices[0].message
+            ? String(data.choices[0].message.content || "").trim()
+            : "";
+
+          if (modelName !== preferredModel) {
+            store.aiInnstillinger.modell = modelName;
+            saveStore();
+            connectionTestState = {
+              status: "ok",
+              message: `Tilkobling OK (modell: ${modelName}, byttet automatisk etter at ${preferredModel} ikke ble funnet). Svar: «${reply || "OK"}»`
+            };
+          } else {
+            connectionTestState = {
+              status: "ok",
+              message: `Tilkobling OK (modell: ${modelName}). Svar: «${reply || "OK"}»`
+            };
+          }
+          render();
+          return;
+        } catch (err) {
+          clearTimeout(timer);
+          if (err && err.name === "AbortError") {
+            connectionTestState = { status: "error", message: "Svarte ikke innen 30 sekunder." };
+            render();
+            return;
+          }
+          connectionTestState = {
+            status: "error",
+            message: "Nettleseren blokkerte kallet. Bruk proxy-modus (se hjelp)."
+          };
+          render();
+          return;
+        }
+      }
+    }
+
+    // =========================================================================
+    // To-trykks bekreftelse for farlige handlinger
+    // =========================================================================
+    function handleTwoTap(actionKey, onConfirmed) {
+      const now = Date.now();
+      const armedAt = twoTapArmed[actionKey];
+      if (armedAt && now - armedAt < 5000) {
+        delete twoTapArmed[actionKey];
+        onConfirmed();
+      } else {
+        twoTapArmed[actionKey] = now;
+        render();
+        setTimeout(() => {
+          if (twoTapArmed[actionKey] === now) {
+            delete twoTapArmed[actionKey];
+            render();
+          }
+        }, 5050);
+      }
+    }
+
+    function isArmed(actionKey) {
+      const t = twoTapArmed[actionKey];
+      return Boolean(t && Date.now() - t < 5000);
+    }
+
+    // =========================================================================
+    // Modalsystem (erstatter alert / confirm / prompt)
+    // =========================================================================
+    function openModal(title, bodyHtml, onMount) {
+      const root = document.getElementById("modal-root");
+      root.innerHTML = `
+        <div class="modal-panel" role="document">
+          <div class="modal-head">
+            <h2>${esc(title)}</h2>
+            <button type="button" class="btn btn-sm" id="modal-close-btn" aria-label="Lukk vindu">Lukk</button>
+          </div>
+          <div id="modal-body">${bodyHtml}</div>
+        </div>
+      `;
+      root.classList.remove("hidden");
+      document.getElementById("modal-close-btn").onclick = closeModal;
+      root.onclick = (e) => {
+        if (e.target === root) closeModal();
+      };
+      if (typeof onMount === "function") onMount(root);
+    }
+
+    function closeModal() {
+      const root = document.getElementById("modal-root");
+      root.classList.add("hidden");
+      root.innerHTML = "";
+    }
+
+    // =========================================================================
+    // Enhetstester (kjøres ved langt trykk på tittelen)
+    // =========================================================================
+    async function runUnitTests() {
+      const results = [];
+      function assert(name, condition, detail) {
+        results.push({ name, pass: Boolean(condition), detail: detail || "" });
+      }
+
+      // Test 1: En slutning uten kilde forblir Slutning, selv om brukeren legger inn én blogg.
+      {
+        const s = createEmptyStore();
+        s.saker.push({ id: "s1", tittel: "Test", tekst: "A. B.", hash: "h", lengde: 5, opprettet: nowIso(), endret: nowIso(), arkivert: false });
+        s.påstander.push(
+          { id: "p_sup", sakId: "s1", utdrag: "A.", formulering: "Observasjon A", type: "faktapåstand", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false },
+          { id: "p_inf", sakId: "s1", utdrag: "B.", formulering: "Slutning B", type: "tolkning", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false }
+        );
+        s.observasjoner.push({ id: "o1", påstandId: "p_sup", tidspunkt: "2026-12-11T10:00", beskrivelse: "Målt verdi", vedleggNotat: "", arkivert: false, opprettet: nowIso() });
+        s.slutninger.push({ id: "sl1", påstandId: "p_inf", støttetAv: ["p_sup"], begrunnelse: "Følger av A", arkivert: false, opprettet: nowIso() });
+        s.kilder.push({ id: "k1", påstandId: "p_inf", url: "https://blogg.eksempel.no/1", utgiver: "Personlig Blogg", dato: "2026-12-10", kildetype: "blogg", sjekketAvBruker: true, notat: "", arkivert: false, opprettet: nowIso() });
+
+        const res = evaluateClaimStatus("p_inf", s);
+        assert(
+          "1. Slutning uten kilde forblir Slutning selv med én blogg",
+          res.level === 3 && res.navn === "Slutning",
+          `Fikk nivå ${res.level} (${res.navn})`
+        );
+      }
+
+      // Test 2: To kilder fra samme utgiver gir IKKE Bekreftet av flere.
+      {
+        const s = createEmptyStore();
+        s.påstander.push({ id: "p1", sakId: "s1", utdrag: "Tekst", formulering: "Påstand", type: "faktapåstand", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false });
+        s.kilder.push(
+          { id: "k1", påstandId: "p1", url: "https://nrk.no/1", utgiver: "NRK", dato: "2026-12-01", kildetype: "sekundær", sjekketAvBruker: true, notat: "", arkivert: false, opprettet: nowIso() },
+          { id: "k2", påstandId: "p1", url: "https://nrk.no/2", utgiver: " nrk ", dato: "2026-12-02", kildetype: "sekundær", sjekketAvBruker: true, notat: "", arkivert: false, opprettet: nowIso() }
+        );
+        const res = evaluateClaimStatus("p1", s);
+        assert(
+          "2. To kilder fra samme utgiver gir IKKE Bekreftet av flere",
+          res.level < 5,
+          `Fikk nivå ${res.level} (${res.navn})`
+        );
+      }
+
+      // Test 3: Verifisert krever primærkilde, lenke, dato og sjekket-markering.
+      {
+        const s = createEmptyStore();
+        s.påstander.push({ id: "p1", sakId: "s1", utdrag: "Tekst", formulering: "Påstand", type: "faktapåstand", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false });
+        s.kilder.push({ id: "k1", påstandId: "p1", url: "https://lovdata.no/lov", utgiver: "Lovdata", dato: "2026-01-01", kildetype: "primær", sjekketAvBruker: false, notat: "", arkivert: false, opprettet: nowIso() });
+        const beforeCheck = evaluateClaimStatus("p1", s);
+        s.kilder[0].sjekketAvBruker = true;
+        const afterCheck = evaluateClaimStatus("p1", s);
+        s.kilder[0].dato = "";
+        const missingDate = evaluateClaimStatus("p1", s);
+        s.kilder[0].dato = "2026-01-01";
+        s.kilder[0].url = "";
+        const missingUrl = evaluateClaimStatus("p1", s);
+
+        assert(
+          "3. Verifisert krever primærkilde, lenke, dato og sjekket-markering",
+          beforeCheck.level < 6 && afterCheck.level === 6 && missingDate.level < 6 && missingUrl.level < 6,
+          `Uten sjekk=${beforeCheck.level}, komplett=${afterCheck.level}, uten dato=${missingDate.level}, uten lenke=${missingUrl.level}`
+        );
+      }
+
+      // Test 4: Wikipedia teller ikke som primærkilde.
+      {
+        const s = createEmptyStore();
+        s.påstander.push({ id: "p1", sakId: "s1", utdrag: "Tekst", formulering: "Påstand", type: "faktapåstand", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false });
+        s.kilder.push({ id: "k1", påstandId: "p1", url: "https://no.wikipedia.org/wiki/Test", utgiver: "Wikipedia", dato: "2026-12-01", kildetype: "wiki", sjekketAvBruker: true, notat: "", arkivert: false, opprettet: nowIso() });
+        const res = evaluateClaimStatus("p1", s);
+        assert(
+          "4. Wikipedia teller ikke som primærkilde",
+          res.level < 6 && CONFIG.NON_PRIMARY_SOURCE_TYPES.includes("wiki"),
+          `Fikk nivå ${res.level} (${res.navn})`
+        );
+      }
+
+      // Test 5: En slutning med en støttepåstand som er Ubekreftet faller til Ubekreftet.
+      {
+        const s = createEmptyStore();
+        s.påstander.push(
+          { id: "p_unconf", sakId: "s1", utdrag: "Står i teksten", formulering: "Ubekreftet støtte", type: "faktapåstand", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false },
+          { id: "p_inf", sakId: "s1", utdrag: "Konklusjon", formulering: "Avledet slutning", type: "tolkning", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false }
+        );
+        s.slutninger.push({ id: "sl1", påstandId: "p_inf", støttetAv: ["p_unconf"], begrunnelse: "Test", arkivert: false, opprettet: nowIso() });
+        const res = evaluateClaimStatus("p_inf", s);
+        assert(
+          "5. Slutning med Ubekreftet støttepåstand faller til Ubekreftet",
+          res.level === 2 && res.navn === "Ubekreftet påstand",
+          `Fikk nivå ${res.level} (${res.navn})`
+        );
+      }
+
+      // Test 6: Endret tekst gir ny hash.
+      {
+        const h1 = await computeSha256("Original tekst");
+        const h2 = await computeSha256("Original tekst.");
+        assert(
+          "6. Endret tekst gir ny SHA-256-hash",
+          h1 !== h2 && h1.length === 64 && h2.length === 64,
+          `h1=${h1.slice(0, 10)}…, h2=${h2.slice(0, 10)}…`
+        );
+      }
+
+      // Test 7: Revisjonsloggen viser alle endringer, og arkivering sletter ingenting.
+      {
+        const s = createEmptyStore();
+        s.saker.push({ id: "s1", tittel: "Sak A", tekst: "Innhold", hash: "abc", lengde: 7, opprettet: nowIso(), endret: nowIso(), arkivert: false });
+        addRevision("s1", "Opprettet sak", null, "Sak A", s);
+        s.påstander.push({ id: "p1", sakId: "s1", utdrag: "Innhold", formulering: "Påstand 1", type: "faktapåstand", sterktSpråk: false, opprinnelse: "bruker", opprettet: nowIso(), arkivert: false });
+        addRevision("s1", "La til påstand", null, "Påstand 1", s);
+        s.påstander[0].arkivert = true;
+        addRevision("s1", "Arkiverte påstand", "aktiv", "arkivert", s);
+
+        assert(
+          "7. Revisjonsloggen viser alle endringer, arkivering sletter ingenting",
+          s.revisjoner.length === 3 && s.påstander.length === 1 && s.påstander[0].arkivert === true,
+          `Revisjoner=${s.revisjoner.length}, påstander beholdt=${s.påstander.length}`
+        );
+      }
+
+      // Test 8: Eksportert JSON inneholder ingen nøkkel.
+      {
+        const dummySecret = "sk-test-hemmelig-nøkkel-987654";
+        const prevSess = (() => { try { return sessionStorage.getItem(CONFIG.KEY_STORAGE_KEY); } catch (_) { return null; } })();
+        try { sessionStorage.setItem(CONFIG.KEY_STORAGE_KEY, dummySecret); } catch (_) {}
+        const payload = buildSafeExportPayload(null);
+        const serialized = JSON.stringify(payload);
+        try {
+          if (prevSess) sessionStorage.setItem(CONFIG.KEY_STORAGE_KEY, prevSess);
+          else sessionStorage.removeItem(CONFIG.KEY_STORAGE_KEY);
+        } catch (_) {}
+
+        const hasKeyField = serialized.includes(CONFIG.KEY_STORAGE_KEY);
+        const hasSecretVal = serialized.includes(dummySecret);
+        assert(
+          "8. Eksportert JSON inneholder ingen nøkkel",
+          !hasKeyField && !hasSecretVal,
+          `bevisbok_key funnet=${hasKeyField}, testnøkkel funnet=${hasSecretVal}`
+        );
+      }
+
+      // Test 9: Gammel lagring uten nye felt laster uten feil.
+      {
+        const oldStorage = {
+          saker: [{ id: "old1", tittel: "Gammel sak" }],
+          påstander: [{ id: "op1", sakId: "old1", formulering: "Gammel påstand" }]
+        };
+        const migrated = migrateAndNormalizeStore(oldStorage);
+        const statusRes = evaluateClaimStatus("op1", migrated);
+        assert(
+          "9. Gammel lagring uten nye felt laster uten feil",
+          migrated.version === CONFIG.APP_VERSION &&
+          migrated.saker.length === 1 &&
+          migrated.saker[0].arkivert === false &&
+          Array.isArray(migrated.revisjoner) &&
+          statusRes.level === 1,
+          `Lastet versjon=${migrated.version}, status=${statusRes.navn}`
+        );
+      }
+
+      // Test 10: Lokalt sterkt-språk-flagg markerer nøkkelord uten falske treff
+      {
+        const termsHit = findStrongLanguageTerms("Det er klart at alle alltid gjør dette.");
+        const termsMiss = findStrongLanguageTerms("Meningen med forklaringen er allerede kjent.");
+        const markedHtml = highlightStrongLanguage("Det er aldri <b>x</b> bevist.");
+        assert(
+          "10. Sterkt språk flagger eksakte ord og rømmer HTML trygt",
+          termsHit.includes("det er klart at") &&
+          termsHit.includes("alle") &&
+          termsHit.includes("alltid") &&
+          termsMiss.length === 0 &&
+          markedHtml.includes('<mark class="strong-mark">aldri</mark>') &&
+          markedHtml.includes('<mark class="strong-mark">bevist</mark>') &&
+          !markedHtml.includes("<b>"),
+          `Treff=${termsHit.join(", ")} | Falske=${termsMiss.length}`
+        );
+      }
+
+      // Test 11: Lokal setningsuttrekker bevarer utdrag og setter aldri høyere status enn Ubekreftet
+      {
+        const sample = "Kommunen målte 12 mg i brønn A. Alle vet alltid at dette er farlig! Kort.";
+        const cands = extractLocalClaimCandidates(sample, []);
+        const s = createEmptyStore();
+        cands.forEach((c) => {
+          s.påstander.push({
+            id: c.id, sakId: "s1", utdrag: c.utdrag, formulering: c.formulering,
+            type: c.type, sterktSpråk: c.sterktSpråk, opprinnelse: "bruker",
+            opprettet: nowIso(), arkivert: false
+          });
+        });
+        const allUnconfirmed = s.påstander.every((p) => evaluateClaimStatus(p.id, s).level === 2);
+        assert(
+          "11. Lokal tekstoppdeling bevarer eksakt utdrag og hevder aldri status over Ubekreftet",
+          cands.length === 2 && sample.includes(cands[0].utdrag) && allUnconfirmed,
+          `Kandidater=${cands.length}, alle Ubekreftet=${allUnconfirmed}`
+        );
+      }
+
+      // Test 12: URL-gjenkjenning klassifiserer primærkilde og Wikipedia riktig
+      {
+        const h1 = inferSourceHintsFromUrl("https://lovdata.no/dokument/NL/lov/2000-01-01");
+        const h2 = inferSourceHintsFromUrl("https://no.wikipedia.org/wiki/Oslo");
+        assert(
+          "12. Domenehjelp gjenkjenner Lovdata som primær og Wikipedia som wiki",
+          h1.kildetype === "primær" && h2.kildetype === "wiki",
+          `lovdata=${h1.kildetype}, wikipedia=${h2.kildetype}`
+        );
+      }
+
+      // Test 13: Tags normaliseres, migreres trygt og endrer aldri bevisstatus
+      {
+        const deduped = normalizeTagsArray([" Helse ", "helse", "Klima", "", "  Tall/Statistikk  "]);
+        const migrated = migrateAndNormalizeStore({
+          saker: [{ id: "s1", tittel: "Sak uten tags" }],
+          påstander: [{ id: "p1", sakId: "s1", utdrag: "Tekst", formulering: "Påstand", tags: ["Helse", "Helse"] }]
+        });
+        const statusWithTags = evaluateClaimStatus("p1", migrated);
+        assert(
+          "13. Tags dedupliseres, manglende tags migreres trygt og endrer aldri status",
+          deduped.length === 3 &&
+          Array.isArray(migrated.saker[0].tags) &&
+          migrated.saker[0].tags.length === 0 &&
+          migrated.påstander[0].tags.length === 1 &&
+          statusWithTags.level === 2,
+          `Dedup=${deduped.join(",")}, sakTags=${migrated.saker[0].tags.length}, status=${statusWithTags.navn}`
+        );
+      }
+
+      return results;
+    }
+
+    async function showUnitTestsModal() {
+      const results = await runUnitTests();
+      const passed = results.filter((r) => r.pass).length;
+      const html = `
+        <div class="notice ${passed === results.length ? "notice-ok" : "notice-danger"}">
+          <strong class="tabular">${passed} av ${results.length}</strong> enhetstester bestått.
+        </div>
+        <div>
+          ${results.map((r) => `
+            <div class="test-row">
+              <span class="test-tag ${r.pass ? "test-pass" : "test-fail"}">${r.pass ? "OK" : "FEIL"}</span>
+              <div>
+                <div><strong>${esc(r.name)}</strong></div>
+                <div class="field-hint mono">${esc(r.detail)}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      openModal("Enhetstester (Statusmotor & Sikkerhet)", html);
+    }
+
+    // =========================================================================
+    // Hjelp-modaler og Revisjonslogg-modal
+    // =========================================================================
+    function showHelpModal() {
+      const html = `
+        <div class="field">
+          <p><strong>Hva er proxy-modus?</strong></p>
+          <p class="field-hint">
+            Når nettleseren sender direkte forespørsler til et eksternt AI-endepunkt, kan sikkerhetsregler i nettleseren (CORS) blokkere kallet. En proxy er en liten mellomtjener du selv kontrollerer som tar imot meldingen fra Bevisbok, legger på API-nøkkelen på serversiden og sender svaret tilbake.
+          </p>
+        </div>
+        <hr class="divider" />
+        <div class="field">
+          <p><strong>Sikkerhet rundt API-nøkkel</strong></p>
+          <p class="field-hint">
+            Legg aldri din personlige API-nøkkel inn i kildekoden til en delt app. Som standard lagres nøkkelen kun i nettleserfanens midlertidige minne (sessionStorage) og slettes når fanen lukkes. Den lagres aldri i eksporterte filer eller revisjonslogger.
+          </p>
+        </div>
+      `;
+      openModal("Hjelp: Proxy og nøkkelsikkerhet", html);
+    }
+
+    function showRevisionModal(sakId) {
+      const list = sakId
+        ? store.revisjoner.filter((r) => r.sakId === sakId)
+        : store.revisjoner;
+
+      const html = `
+        <p class="field-hint" style="margin-bottom:12px;">
+          Revisjonsloggen er uforanderlig. Ingen oppføringer kan slettes.
+        </p>
+        ${list.length === 0 ? `<div class="empty-state"><p>Ingen registrerte hendelser ennå.</p></div>` : `
+          <div>
+            ${list.slice(0, 150).map((r) => `
+              <div class="list-item">
+                <div><strong>${esc(r.hva)}</strong></div>
+                <div class="meta-line tabular">
+                  <span>${esc(formatDateTime(r.tidspunkt))}</span>
+                  ${r.sakId ? `<span>·</span><span>Sak: ${esc(r.sakId)}</span>` : ""}
+                </div>
+                ${(r.før !== null || r.etter !== null) ? `
+                  <div class="field-hint" style="margin-top:4px;">
+                    ${r.før !== null ? `Før: ${esc(typeof r.før === "string" ? r.før : JSON.stringify(r.før))} ` : ""}
+                    ${r.etter !== null ? `→ Etter: ${esc(typeof r.etter === "string" ? r.etter : JSON.stringify(r.etter))}` : ""}
+                  </div>
+                ` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `}
+      `;
+      openModal(sakId ? "Revisjonslogg for saken" : "Full revisjonslogg", html);
+    }
+
+    // =========================================================================
+    // Aktiv sak & Aktiv påstand hjelpere
+    // =========================================================================
+    function getActiveCase() {
+      if (!store.aktivSakId) return null;
+      return store.saker.find((s) => s.id === store.aktivSakId) || null;
+    }
+
+    function getActiveClaim() {
+      const activeCase = getActiveCase();
+      if (!activeCase) return null;
+      const claims = store.påstander.filter((p) => p.sakId === activeCase.id && !p.arkivert);
+      if (store.aktivPåstandId) {
+        const found = claims.find((p) => p.id === store.aktivPåstandId);
+        if (found) return found;
+      }
+      return claims[0] || null;
+    }
+
+    function renderStatusBadge(res) {
+      const icons = {
+        1: "○",
+        2: "!",
+        3: "∴",
+        4: "◎",
+        5: "◈",
+        6: "✓"
+      };
+      return `<span class="status-badge status-${res.level}"><span aria-hidden="true">${icons[res.level] || "•"}</span><span>${esc(res.navn)}</span></span>`;
+    }
+
+    // =========================================================================
+    // Rendering av de 5 fanene
+    // =========================================================================
+    function render() {
+      applyTheme();
+      const activeCase = getActiveCase();
+      const topCtx = document.getElementById("topbar-case-name");
+      topCtx.textContent = activeCase ? activeCase.tittel : "Ingen sak valgt";
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === currentTab);
+      });
+
+      const main = document.getElementById("main-view");
+      let html = "";
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        html += `<div class="notice">Uten nett — alt lagres lokalt på enheten og fungerer som vanlig.</div>`;
+      }
+      if (storageWarning) {
+        html += `<div class="notice notice-warn">${esc(storageWarning)}</div>`;
+      }
+
+      if (currentTab === "saker") html += renderCasesView();
+      else if (currentTab === "pastander") html += renderClaimsView();
+      else if (currentTab === "bevis") html += renderEvidenceView();
+      else if (currentTab === "rapport") html += renderReportView();
+      else if (currentTab === "innstillinger") html += renderSettingsView();
+
+      main.innerHTML = html;
+      attachViewHandlers();
+    }
+
+    // -------------------------------------------------------------------------
+    // SKJERM 1: SAKER
+    // -------------------------------------------------------------------------
+    function renderCasesView() {
+      const activeList = store.saker.filter((s) => !s.arkivert);
+      const archivedList = store.saker.filter((s) => s.arkivert);
+      const listToShow = showArchivedCases ? store.saker : activeList;
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1>Saker</h1>
+            <p>Ingen innlogging — alt lagres lokalt og virker uten nett. Bevisbok påstår aldri noe den ikke vet.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-open-all-revisions">Revisjonslogg (${store.revisjoner.length})</button>
+        </div>
+
+        <div class="split-desktop">
+          <section class="card">
+            <h2 class="card-title">Opprett ny sak</h2>
+            <form id="form-create-case">
+              <div class="field">
+                <label for="case-title-input">Tittel på saken</label>
+                <input id="case-title-input" class="input" type="text" placeholder="F.eks. Kommunal rapport om vannkvalitet" required />
+              </div>
+              <div class="field">
+                <label for="case-text-input">Innlimt tekst</label>
+                <textarea id="case-text-input" class="textarea" placeholder="Lim inn artikkel, pressemelding, rapport eller påstandstekst her…" required></textarea>
+              </div>
+              <div class="field">
+                <label>Tags til saken (valgfritt)</label>
+                ${renderTagPickerHtml("case-draft-tags-picker", selectedCaseDraftTags)}
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Opprett sak og beregn hash</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="section-head" style="margin-bottom:10px;">
+              <h2 class="card-title" style="margin:0;">Lagrede saker (${activeList.length})</h2>
+              ${archivedList.length > 0 ? `
+                <button type="button" class="btn btn-sm" id="btn-toggle-archived-cases">
+                  ${showArchivedCases ? "Skjul arkiverte" : `Vis arkiverte (${archivedList.length})`}
+                </button>
+              ` : ""}
+            </div>
+
+            ${listToShow.length === 0 ? `
+              <div class="empty-state">
+                <h2>Ingen saker ennå</h2>
+                <p>Lim inn en tekst til venstre, eller prøv med en ferdig eksempeltekst for å se hvordan Bevisbok skiller påstander fra bevis.</p>
+                <button type="button" class="btn" id="btn-load-sample-case">Prøv med eksempeltekst</button>
+              </div>
+            ` : listToShow.map((s) => {
+              const claimCount = store.påstander.filter((p) => p.sakId === s.id && !p.arkivert).length;
+              const isSelected = store.aktivSakId === s.id;
+              const armKey = "archive_case_" + s.id;
+              return `
+                <div class="list-item">
+                  <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+                    <div>
+                      <strong>${esc(s.tittel)}</strong>
+                      ${s.arkivert ? `<span class="field-hint"> (Arkivert)</span>` : ""}
+                      ${isSelected ? `<span style="color:var(--accent); font-weight:700; font-size:0.85rem;"> · Aktiv</span>` : ""}
+                    </div>
+                  </div>
+                  <div class="meta-line tabular" style="margin-top:4px;">
+                    <span>${s.lengde} tegn</span>
+                    <span>·</span>
+                    <span class="mono" title="${esc(s.hash)}">SHA-256: ${esc((s.hash || "").slice(0, 12))}…</span>
+                    <span>·</span>
+                    <span>${claimCount} påstand(er)</span>
+                    <span>·</span>
+                    <span>Endret ${esc(formatDateTime(s.endret))}</span>
+                  </div>
+                  ${Array.isArray(s.tags) && s.tags.length > 0 ? `
+                    <div class="tags-inline" style="margin-top:4px;">Tags: ${s.tags.map(esc).join(" · ")}</div>
+                  ` : ""}
+                  <div class="actions-row">
+                    <button type="button" class="btn btn-primary btn-sm" data-open-case="${esc(s.id)}">Åpne</button>
+                    <button type="button" class="btn btn-sm" data-edit-case="${esc(s.id)}">Rediger</button>
+                    <button type="button" class="btn btn-sm" data-export-case-json="${esc(s.id)}">Eksporter JSON</button>
+                    <button type="button" class="btn btn-sm" data-export-case-md="${esc(s.id)}">Markdown</button>
+                    <button type="button" class="btn btn-sm" data-case-revisions="${esc(s.id)}">Logg</button>
+                    ${!s.arkivert ? `
+                      <button type="button" class="btn btn-danger btn-sm ${isArmed(armKey) ? "armed" : ""}" data-archive-case="${esc(s.id)}">
+                        ${isArmed(armKey) ? "Trykk igjen for å arkivere" : "Arkiver"}
+                      </button>
+                    ` : `
+                      <button type="button" class="btn btn-sm" data-restore-case="${esc(s.id)}">Gjenopprett</button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </section>
+        </div>
+
+        <section class="card">
+          <h2 class="card-title">Sikkerhetskopi: Eksporter og importer JSON</h2>
+          <p class="field-hint" style="margin-bottom:12px;">
+            Eksport inkluderer alle saker, påstander, kilder, observasjoner, slutninger og revisjonslogg. API-nøkkelen eksporteres aldri.
+          </p>
+          <div class="actions-row" style="margin-top:0; margin-bottom:14px;">
+            <button type="button" class="btn btn-sm" id="btn-export-full-json">Eksporter hele Bevisbok (JSON)</button>
+          </div>
+          <hr class="divider" />
+          <div class="field">
+            <label for="import-json-file">Importer JSON-fil (valideres før overskriving)</label>
+            <input id="import-json-file" class="input" type="file" accept=".json,application/json" />
+          </div>
+          <div id="import-preview-box">
+            ${renderImportPreview()}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderImportPreview() {
+      if (!importCandidate) return "";
+      if (!importCandidate.ok) {
+        return `<div class="notice notice-danger">${esc(importCandidate.error)}</div>`;
+      }
+      const d = importCandidate.data;
+      const summary = importCandidate.mode === "full"
+        ? `Full sikkerhetskopi (versjon ${d.version}): ${d.saker.length} sak(er), ${(d.påstander || []).length} påstand(er).`
+        : `Enkeltsak «${d.sak.tittel}» (versjon ${d.version}): ${(d.påstander || []).length} påstand(er).`;
+      const armKey = "confirm_import_json";
+      return `
+        <div class="notice notice-ok">
+          <div><strong>Gyldig fil funnet:</strong> ${esc(summary)}</div>
+          <div class="actions-row">
+            <button type="button" class="btn ${isArmed(armKey) ? "btn-danger armed" : "btn-primary"}" id="btn-apply-import">
+              ${isArmed(armKey) ? "Trykk igjen for å bekrefte import" : "Importer nå"}
+            </button>
+            <button type="button" class="btn btn-sm" id="btn-cancel-import">Avbryt</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SKJERM 2: PÅSTANDER
+    // -------------------------------------------------------------------------
+    function renderClaimsView() {
+      const activeCase = getActiveCase();
+      if (!activeCase) {
+        return `
+          <div class="card empty-state">
+            <h2>Ingen sak er valgt</h2>
+            <p>Åpne eller opprett en sak først for å trekke ut og registrere påstander.</p>
+            <button type="button" class="btn btn-primary" data-goto-tab="saker">Gå til Saker</button>
+          </div>
+        `;
+      }
+
+      const activeClaims = store.påstander.filter((p) => p.sakId === activeCase.id && !p.arkivert);
+      const archivedClaims = store.påstander.filter((p) => p.sakId === activeCase.id && p.arkivert);
+      const baseList = showArchivedClaims
+        ? store.påstander.filter((p) => p.sakId === activeCase.id)
+        : activeClaims;
+
+      const caseTagsInUse = normalizeTagsArray(
+        baseList.flatMap((p) => (Array.isArray(p.tags) ? p.tags : []))
+      );
+      if (claimsTagFilter && !caseTagsInUse.some((t) => t.toLowerCase() === claimsTagFilter.toLowerCase())) {
+        claimsTagFilter = "";
+      }
+
+      const listToShow = baseList.filter((p) => {
+        if (claimsTagFilter) {
+          const pTags = Array.isArray(p.tags) ? p.tags : [];
+          if (!pTags.some((t) => t.toLowerCase() === claimsTagFilter.toLowerCase())) return false;
+        }
+        if (claimsFilter === "alle") return true;
+        const lvl = evaluateClaimStatus(p.id, store).level;
+        if (claimsFilter === "ubekreftet") return lvl < 4;
+        if (claimsFilter === "dokumentert") return lvl >= 4;
+        return true;
+      });
+
+      const paragraphs = activeCase.tekst.split(/\n+/).filter((t) => t.trim().length > 0);
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1>Påstander</h1>
+            <p class="tabular">${esc(activeCase.tittel)} · ${activeCase.lengde} tegn · SHA-256 ${esc((activeCase.hash || "").slice(0, 10))}…</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-auto-split-local">Trekk ut setninger (uten nett)</button>
+        </div>
+
+        ${localCandidates.length > 0 ? `
+          <section class="card">
+            <div class="section-head" style="margin-bottom:10px;">
+              <div>
+                <h2 class="card-title" style="margin:0;">Forslag fra teksten (${localCandidates.length})</h2>
+                <p class="field-hint">Lokal oppdeling uten nett. Godkjente setninger får status Ubekreftet påstand inntil du legger inn bevis.</p>
+              </div>
+              <div class="actions-row" style="margin-top:0;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-accept-all-cands">Legg til alle</button>
+                <button type="button" class="btn btn-sm" id="btn-clear-cands">Lukk</button>
+              </div>
+            </div>
+            ${localCandidates.map((c) => `
+              <div class="list-item">
+                ${c.sterktSpråk ? `
+                  <div class="strong-warn-line" role="note">
+                    <span aria-hidden="true">⚠</span>
+                    <span>Sterkt språk: ${findStrongLanguageTerms(c.utdrag).map((t) => `«${esc(t)}»`).join(", ")}</span>
+                  </div>
+                ` : ""}
+                <div>${highlightStrongLanguage(c.utdrag)}</div>
+                <div class="actions-row" style="margin-top:8px;">
+                  <button type="button" class="btn btn-primary btn-sm" data-accept-cand="${esc(c.id)}">Legg til</button>
+                  <button type="button" class="btn btn-sm" data-dismiss-cand="${esc(c.id)}">Hopp over</button>
+                </div>
+              </div>
+            `).join("")}
+          </section>
+        ` : ""}
+
+        <div class="split-desktop">
+          <section class="card">
+            <h2 class="card-title">Lesefelt og manuell påstand</h2>
+            <p class="field-hint" style="margin-bottom:8px;">
+              Marker tekst i lesefeltet under eller trykk på et avsnitt for å hente eksakt utdrag.
+            </p>
+            <div id="case-reader" class="reader-box" tabindex="0">
+              ${paragraphs.length === 0 ? esc(activeCase.tekst) : paragraphs.map((p, i) => `
+                <div class="reader-para" data-para-idx="${i}">${esc(p)}</div>
+              `).join("")}
+            </div>
+            <div class="actions-row" style="margin-top:10px; margin-bottom:14px;">
+              <button type="button" class="btn btn-sm" id="btn-use-selection">Bruk markert tekst som utdrag</button>
+            </div>
+
+            <form id="form-add-claim">
+              <div class="field">
+                <label for="claim-excerpt-input">Utdrag fra teksten</label>
+                <textarea id="claim-excerpt-input" class="textarea" style="min-height:80px;" placeholder="Lim inn eller bruk markert tekst fra lesefeltet…" required></textarea>
+              </div>
+              <div class="field">
+                <label for="claim-text-input">Formulering av påstanden</label>
+                <input id="claim-text-input" class="input" type="text" placeholder="Kort, tydelig formulering av hva som påstås" required />
+              </div>
+              <div class="field">
+                <label>Tags til formuleringen (valgfritt)</label>
+                ${renderTagPickerHtml("claim-draft-tags-picker", selectedClaimDraftTags)}
+              </div>
+              <div class="field">
+                <label for="claim-type-select">Type påstand</label>
+                <select id="claim-type-select" class="select">
+                  <option value="faktapåstand">Faktapåstand</option>
+                  <option value="tolkning">Tolkning</option>
+                  <option value="normativ">Normativ (verdivurdering / bør)</option>
+                  <option value="prediksjon">Prediksjon (fremtidig hendelse)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Legg til påstand</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="section-head" style="margin-bottom:10px;">
+              <h2 class="card-title" style="margin:0;">Påstander i saken (${activeClaims.length})</h2>
+              ${archivedClaims.length > 0 ? `
+                <button type="button" class="btn btn-sm" id="btn-toggle-archived-claims">
+                  ${showArchivedClaims ? "Skjul arkiverte" : `Vis arkiverte (${archivedClaims.length})`}
+                </button>
+              ` : ""}
+            </div>
+
+            ${activeClaims.length > 0 ? `
+              <div class="filter-bar" role="group" aria-label="Filtrer påstander">
+                <button type="button" class="filter-btn ${claimsFilter === "alle" ? "active" : ""}" data-claims-filter="alle">Alle (${baseList.length})</button>
+                <button type="button" class="filter-btn ${claimsFilter === "ubekreftet" ? "active" : ""}" data-claims-filter="ubekreftet">Trenger bevis</button>
+                <button type="button" class="filter-btn ${claimsFilter === "dokumentert" ? "active" : ""}" data-claims-filter="dokumentert">Observasjon / kilde</button>
+              </div>
+              ${caseTagsInUse.length > 0 ? `
+                <div class="filter-bar" role="group" aria-label="Filtrer etter tag">
+                  <button type="button" class="filter-btn ${!claimsTagFilter ? "active" : ""}" data-tag-filter="">Alle tags</button>
+                  ${caseTagsInUse.map((t) => {
+                    const isAct = claimsTagFilter.toLowerCase() === t.toLowerCase();
+                    return `<button type="button" class="filter-btn ${isAct ? "active" : ""}" data-tag-filter="${esc(t)}">${esc(t)}</button>`;
+                  }).join("")}
+                </div>
+              ` : ""}
+            ` : ""}
+
+            ${listToShow.length === 0 ? `
+              <div class="empty-state">
+                <h2>${activeClaims.length === 0 ? "Ingen påstander registrert" : "Ingen treff i dette filteret"}</h2>
+                <p>${activeClaims.length === 0 ? "Trykk «Trekk ut setninger (uten nett)» øverst, eller marker et utdrag i lesefeltet." : "Prøv å velge «Alle» for å se alle påstander i saken."}</p>
+              </div>
+            ` : listToShow.map((p) => {
+              const res = evaluateClaimStatus(p.id, store);
+              const kCount = store.kilder.filter((k) => k.påstandId === p.id && !k.arkivert).length;
+              const oCount = store.observasjoner.filter((o) => o.påstandId === p.id && !o.arkivert).length;
+              const slCount = store.slutninger.filter((sl) => sl.påstandId === p.id && !sl.arkivert).length;
+              const strongTerms = findStrongLanguageTerms((p.formulering || "") + " " + (p.utdrag || ""));
+              const armKey = "archive_claim_" + p.id;
+              return `
+                <div class="list-item">
+                  <button type="button" class="claim-select-btn" data-open-claim-evidence="${esc(p.id)}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                      ${renderStatusBadge(res)}
+                      <span class="meta-line">
+                        <span>${esc(p.type)}</span>
+                        <span>·</span>
+                        <span>${esc(p.opprinnelse)}</span>
+                      </span>
+                    </div>
+                    ${strongTerms.length > 0 ? `
+                      <div class="strong-warn-line" role="note">
+                        <span aria-hidden="true">⚠</span>
+                        <span>Sterkt språk: ${strongTerms.map((t) => `«${esc(t)}»`).join(", ")}</span>
+                      </div>
+                    ` : ""}
+                    <div style="font-weight:600; font-size:1rem;">${highlightStrongLanguage(p.formulering)}</div>
+                    ${p.utdrag ? `<div class="quote-box">«${highlightStrongLanguage(p.utdrag)}»</div>` : ""}
+                    <div class="meta-line tabular" style="margin-top:8px;">
+                      <span>${kCount} kilde(r)</span>
+                      <span>·</span>
+                      <span>${oCount} observasjon(er)</span>
+                      <span>·</span>
+                      <span>${slCount} slutning(er)</span>
+                    </div>
+                    ${Array.isArray(p.tags) && p.tags.length > 0 ? `
+                      <div class="tags-inline" style="margin-top:4px;">Tags: ${p.tags.map(esc).join(" · ")}</div>
+                    ` : ""}
+                  </button>
+                  <div class="actions-row" style="margin-top:8px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-open-claim-evidence="${esc(p.id)}">Sjekk bevis</button>
+                    ${!p.arkivert ? `
+                      <button type="button" class="btn btn-danger btn-sm ${isArmed(armKey) ? "armed" : ""}" data-archive-claim="${esc(p.id)}">
+                        ${isArmed(armKey) ? "Trykk igjen for å arkivere" : "Arkiver"}
+                      </button>
+                    ` : `
+                      <button type="button" class="btn btn-sm" data-restore-claim="${esc(p.id)}">Gjenopprett</button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </section>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SKJERM 3: BEVIS
+    // -------------------------------------------------------------------------
+    function renderEvidenceView() {
+      const activeCase = getActiveCase();
+      if (!activeCase) {
+        return `
+          <div class="card empty-state">
+            <h2>Ingen sak er valgt</h2>
+            <p>Velg en sak først for å legge inn kilder, observasjoner eller slutninger.</p>
+            <button type="button" class="btn btn-primary" data-goto-tab="saker">Gå til Saker</button>
+          </div>
+        `;
+      }
+
+      const activeClaims = store.påstander.filter((p) => p.sakId === activeCase.id && !p.arkivert);
+      if (activeClaims.length === 0) {
+        return `
+          <div class="card empty-state">
+            <h2>Ingen påstander i denne saken</h2>
+            <p>Legg til minst én påstand før du registrerer bevis.</p>
+            <button type="button" class="btn btn-primary" data-goto-tab="pastander">Gå til Påstander</button>
+          </div>
+        `;
+      }
+
+      const claim = getActiveClaim() || activeClaims[0];
+      store.aktivPåstandId = claim.id;
+      const res = evaluateClaimStatus(claim.id, store);
+
+      const sources = store.kilder.filter((k) => k.påstandId === claim.id && !k.arkivert);
+      const observations = store.observasjoner.filter((o) => o.påstandId === claim.id && !o.arkivert);
+      const inferences = store.slutninger.filter((sl) => sl.påstandId === claim.id && !sl.arkivert);
+      const otherClaims = activeClaims.filter((p) => p.id !== claim.id);
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1>Bevis</h1>
+            <p>${esc(activeCase.tittel)}</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field" style="margin-bottom:12px;">
+            <label for="evidence-claim-select">Velg påstand</label>
+            <select id="evidence-claim-select" class="select">
+              ${activeClaims.map((p) => {
+                const r = evaluateClaimStatus(p.id, store);
+                return `<option value="${esc(p.id)}" ${p.id === claim.id ? "selected" : ""}>[${esc(r.kort || r.navn)}] ${esc(p.formulering)}</option>`;
+              }).join("")}
+            </select>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            ${renderStatusBadge(res)}
+            <span class="meta-line"><span>${esc(claim.type)}</span><span>·</span><span>${esc(claim.opprinnelse)}</span></span>
+          </div>
+          ${(() => {
+            const strongTerms = findStrongLanguageTerms((claim.formulering || "") + " " + (claim.utdrag || ""));
+            return strongTerms.length > 0
+              ? `<div class="strong-warn-line" role="note"><span aria-hidden="true">⚠</span><span>Sterkt språk: ${strongTerms.map((t) => `«${esc(t)}»`).join(", ")}</span></div>`
+              : "";
+          })()}
+          <div style="font-weight:700; font-size:1.05rem;">${highlightStrongLanguage(claim.formulering)}</div>
+          ${claim.utdrag ? `<div class="quote-box">«${highlightStrongLanguage(claim.utdrag)}»</div>` : ""}
+
+          <hr class="divider" />
+          <div style="display:grid; gap:8px; font-size:0.92rem;">
+            <div><strong>Hvorfor:</strong> ${esc(res.hvorfor)}</div>
+            <div><strong>Trengs for neste nivå:</strong> <span style="color:var(--text-muted);">${esc(res.nesteNivå)}</span></div>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-sm" id="btn-copy-claim-search">Kopier påstand for kildesøk</button>
+            ${copyFeedbackText ? `<span class="field-hint" style="align-self:center; color:var(--positive);">${esc(copyFeedbackText)}</span>` : ""}
+          </div>
+          <hr class="divider" />
+          <div class="field" style="margin-bottom:0;">
+            <label>Tags på formuleringen</label>
+            <div id="bevis-claim-tags-summary" class="tags-inline" style="margin-bottom:6px;">
+              ${Array.isArray(claim.tags) && claim.tags.length > 0 ? `Valgte tags: ${claim.tags.map(esc).join(" · ")}` : "Ingen tags valgt ennå."}
+            </div>
+            ${renderTagPickerHtml("bevis-claim-tags-picker", claim.tags || [])}
+          </div>
+        </div>
+
+        <div class="seg-bar" role="tablist">
+          <button type="button" class="seg-btn ${currentEvidenceSubTab === "kilder" ? "active" : ""}" data-ev-sub="kilder">Kilder (${sources.length})</button>
+          <button type="button" class="seg-btn ${currentEvidenceSubTab === "observasjoner" ? "active" : ""}" data-ev-sub="observasjoner">Observasjon (${observations.length})</button>
+          <button type="button" class="seg-btn ${currentEvidenceSubTab === "slutning" ? "active" : ""}" data-ev-sub="slutning">Slutning (${inferences.length})</button>
+        </div>
+
+        ${currentEvidenceSubTab === "kilder" ? `
+          <div class="split-desktop">
+            <section class="card">
+              <h2 class="card-title">Legg til kilde</h2>
+              <form id="form-add-source">
+                <div class="field">
+                  <label for="src-url">Lim inn lenke (URL) — foreslår utgiver og type automatisk</label>
+                  <input id="src-url" class="input" type="url" placeholder="https://…" required />
+                  <span id="src-url-hint" class="field-hint"></span>
+                </div>
+                <div class="field">
+                  <label for="src-type">Kildetype</label>
+                  <select id="src-type" class="select">
+                    ${CONFIG.SOURCE_TYPES.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="src-publisher">Utgiver / institusjon</label>
+                  <input id="src-publisher" class="input" type="text" placeholder="F.eks. SSB, Folkehelseinstituttet, NRK" required />
+                </div>
+                <div class="field">
+                  <label for="src-date">Publiserings- eller hentedato</label>
+                  <input id="src-date" class="input tabular" type="date" value="${esc(todayIsoDate())}" required />
+                </div>
+                <label class="check-row">
+                  <input id="src-checked" type="checkbox" />
+                  <span>Jeg har sjekket kilden selv</span>
+                </label>
+                <div class="field">
+                  <label for="src-note">Notat (valgfritt)</label>
+                  <textarea id="src-note" class="textarea" style="min-height:76px;" placeholder="Sidetall, sitat eller kommentar…"></textarea>
+                </div>
+                <div class="field">
+                  <label>Tags til kilden (valgfritt)</label>
+                  ${renderTagPickerHtml("source-draft-tags-picker", selectedSourceDraftTags)}
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Lagre kilde</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title">Registrerte kilder (${sources.length})</h2>
+              ${sources.length === 0 ? `<div class="empty-state"><p>Ingen kilder lagt til for denne påstanden.</p></div>` : sources.map((k) => {
+                const armKey = "archive_source_" + k.id;
+                const safeHref = isSafeHttpUrl(k.url) ? k.url.trim() : "";
+                return `
+                  <div class="list-item">
+                    <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                      <strong>${esc(k.utgiver || "Uten utgiver")}</strong>
+                      <span class="meta-line tabular"><span>${esc(k.kildetype)}</span><span>·</span><span>${esc(k.dato || "uten dato")}</span></span>
+                    </div>
+                    ${k.url ? `<div class="mono" style="font-size:0.84rem; word-break:break-all; margin-top:4px; color:var(--info);">${esc(k.url)}</div>` : ""}
+                    ${k.notat ? `<div class="field-hint" style="margin-top:4px;">${esc(k.notat)}</div>` : ""}
+                    ${Array.isArray(k.tags) && k.tags.length > 0 ? `<div class="tags-inline" style="margin-top:4px;">Tags: ${k.tags.map(esc).join(" · ")}</div>` : ""}
+                    <label class="check-row" style="margin-top:4px;">
+                      <input type="checkbox" data-toggle-source-checked="${esc(k.id)}" ${k.sjekketAvBruker ? "checked" : ""} />
+                      <span>Jeg har sjekket kilden</span>
+                    </label>
+                    <div class="actions-row" style="margin-top:4px;">
+                      ${safeHref ? `<a href="${esc(safeHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Åpne lenke ↗</a>` : ""}
+                      <button type="button" class="btn btn-danger btn-sm ${isArmed(armKey) ? "armed" : ""}" data-archive-source="${esc(k.id)}">
+                        ${isArmed(armKey) ? "Trykk igjen for å arkivere" : "Arkiver kilde"}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </section>
+          </div>
+        ` : ""}
+
+        ${currentEvidenceSubTab === "observasjoner" ? `
+          <div class="split-desktop">
+            <section class="card">
+              <h2 class="card-title">Legg til egen observasjon</h2>
+              <form id="form-add-observation">
+                <div class="field">
+                  <label for="obs-time">Tidspunkt</label>
+                  <input id="obs-time" class="input tabular" type="datetime-local" required />
+                </div>
+                <div class="field">
+                  <label for="obs-desc">Beskrivelse av det du så eller målte</label>
+                  <textarea id="obs-desc" class="textarea" placeholder="Beskriv konkret hva som ble observert, metode og resultat…" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="obs-attach">Vedlegg-notat (valgfritt)</label>
+                  <input id="obs-attach" class="input" type="text" placeholder="F.eks. Foto_20261211.jpg eller måleprotokoll #4" />
+                </div>
+                <div class="field">
+                  <label>Tags til observasjonen (valgfritt)</label>
+                  ${renderTagPickerHtml("obs-draft-tags-picker", selectedObsDraftTags)}
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Lagre observasjon</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title">Registrerte observasjoner (${observations.length})</h2>
+              ${observations.length === 0 ? `<div class="empty-state"><p>Ingen observasjoner lagt til ennå.</p></div>` : observations.map((o) => {
+                const armKey = "archive_obs_" + o.id;
+                return `
+                  <div class="list-item">
+                    <div class="meta-line tabular"><span>${esc(formatDateTime(o.tidspunkt))}</span></div>
+                    <div style="margin-top:4px;">${esc(o.beskrivelse)}</div>
+                    ${o.vedleggNotat ? `<div class="field-hint" style="margin-top:4px;">Vedlegg: ${esc(o.vedleggNotat)}</div>` : ""}
+                    ${Array.isArray(o.tags) && o.tags.length > 0 ? `<div class="tags-inline" style="margin-top:4px;">Tags: ${o.tags.map(esc).join(" · ")}</div>` : ""}
+                    <div class="actions-row">
+                      <button type="button" class="btn btn-danger btn-sm ${isArmed(armKey) ? "armed" : ""}" data-archive-obs="${esc(o.id)}">
+                        ${isArmed(armKey) ? "Trykk igjen for å arkivere" : "Arkiver"}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </section>
+          </div>
+        ` : ""}
+
+        ${currentEvidenceSubTab === "slutning" ? `
+          <div class="split-desktop">
+            <section class="card">
+              <h2 class="card-title">Registrer slutning</h2>
+              <p class="field-hint" style="margin-bottom:12px;">
+                En slutning er bare gyldig hvis alle valgte støttepåstander har minst status Observasjon.
+              </p>
+              ${otherClaims.length === 0 ? `
+                <div class="notice">Legg til minst én annen påstand i saken først, så du kan velge den som støttepåstand.</div>
+              ` : `
+                <form id="form-add-inference">
+                  <div class="field">
+                    <label>Velg støttepåstander</label>
+                    <div>
+                      ${otherClaims.map((op) => {
+                        const r = evaluateClaimStatus(op.id, store);
+                        return `
+                          <label class="check-row">
+                            <input type="checkbox" name="inf-support" value="${esc(op.id)}" />
+                            <span>
+                              <strong>[${esc(r.navn)}]</strong> ${esc(op.formulering)}
+                            </span>
+                          </label>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inf-reason">Logisk begrunnelse</label>
+                    <textarea id="inf-reason" class="textarea" placeholder="Forklar hvordan påstanden følger av støttepåstandene…" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Lagre slutning</button>
+                </form>
+              `}
+            </section>
+
+            <section class="card">
+              <h2 class="card-title">Registrerte slutninger (${inferences.length})</h2>
+              ${inferences.length === 0 ? `<div class="empty-state"><p>Ingen slutninger registrert på denne påstanden.</p></div>` : inferences.map((sl) => {
+                const armKey = "archive_inf_" + sl.id;
+                return `
+                  <div class="list-item">
+                    <div>${esc(sl.begrunnelse)}</div>
+                    <div class="field-hint" style="margin-top:6px;">
+                      Støttet av:
+                      ${sl.støttetAv.map((sid) => {
+                        const sp = store.påstander.find((x) => x.id === sid);
+                        if (!sp) return "[arkivert/mangler]";
+                        const sr = evaluateClaimStatus(sid, store);
+                        return `«${esc(sp.formulering)}» (${esc(sr.navn)})`;
+                      }).join(", ")}
+                    </div>
+                    <div class="actions-row">
+                      <button type="button" class="btn btn-danger btn-sm ${isArmed(armKey) ? "armed" : ""}" data-archive-inf="${esc(sl.id)}">
+                        ${isArmed(armKey) ? "Trykk igjen for å arkivere" : "Arkiver"}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </section>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SKJERM 4: RAPPORT (stub i del 1 med antall per status)
+    // -------------------------------------------------------------------------
+    function renderReportView() {
+      const activeCase = getActiveCase();
+      if (!activeCase) {
+        return `
+          <div class="card empty-state">
+            <h2>Ingen sak valgt</h2>
+            <p>Full rapportvisning kommer i del 3. Velg en sak for å se opptelling per status.</p>
+            <button type="button" class="btn btn-primary" data-goto-tab="saker">Gå til Saker</button>
+          </div>
+        `;
+      }
+
+      const activeClaims = store.påstander.filter((p) => p.sakId === activeCase.id && !p.arkivert);
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+      activeClaims.forEach((p) => {
+        const res = evaluateClaimStatus(p.id, store);
+        counts[res.level]++;
+      });
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1>Rapport</h1>
+            <p>${esc(activeCase.tittel)}</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          Full rapport med grafer, utskriftsoppsett og analyse av sterkt språk kommer i del 3. Her ser du antall påstander per status for aktiv sak.
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Antall påstander per status (${activeClaims.length} totalt)</h2>
+          <div class="stat-grid">
+            ${[6, 5, 4, 3, 2, 1].map((lvl) => `
+              <div class="stat-box">
+                <div>${renderStatusBadge({ level: lvl, navn: CONFIG.STATUS_LEVELS[lvl].navn })}</div>
+                <div class="stat-num tabular">${counts[lvl]}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" data-export-case-md="${esc(activeCase.id)}">Eksporter Markdown-rapport</button>
+            <button type="button" class="btn" data-export-case-json="${esc(activeCase.id)}">Eksporter sak som JSON</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SKJERM 5: INNSTILLINGER (inkludert GLM-nøkkel og test i del 1)
+    // -------------------------------------------------------------------------
+    function renderSettingsView() {
+      const apiKey = getApiKey();
+      const ai = store.aiInnstillinger;
+      const deleteKeyArm = "delete_api_key";
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1>Innstillinger</h1>
+            <p>Utseende, AI-tilkobling og lokal sikkerhet.</p>
+          </div>
+        </div>
+
+        <div class="split-desktop">
+          <section class="card">
+            <h2 class="card-title">Tema</h2>
+            <div class="actions-row" style="margin-top:0;">
+              <button type="button" class="btn ${store.tema === "dark" ? "btn-primary" : ""}" data-set-theme="dark">Mørkt tema (standard)</button>
+              <button type="button" class="btn ${store.tema === "light" ? "btn-primary" : ""}" data-set-theme="light">Lyst tema</button>
+            </div>
+
+            <hr class="divider" />
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+              <h2 class="card-title" style="margin:0;">GLM / Z.ai-tilkobling</h2>
+              <button type="button" class="btn btn-sm" id="btn-ai-help" aria-label="Hjelp om proxy og nøkkel">(?) Hjelp</button>
+            </div>
+
+            <div class="notice notice-warn">
+              ${esc(CONFIG.GLM_WARNING_TEXT)}
+            </div>
+
+            <div class="field">
+              <label for="glm-api-key">API-nøkkel (GLM / Z.ai)</label>
+              <div class="input-row">
+                <input
+                  id="glm-api-key"
+                  class="input mono"
+                  type="password"
+                  value="${esc(apiKey)}"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="Lim inn din egen API-nøkkel"
+                />
+                <button type="button" class="btn" id="btn-toggle-key-vis">Vis/skjul</button>
+              </div>
+              <span class="field-hint">Lagres kun i nettleserfanens minne (sessionStorage) som standard.</span>
+            </div>
+
+            <label class="check-row">
+              <input id="glm-remember-key" type="checkbox" ${ai.huskNøkkel ? "checked" : ""} />
+              <span>Husk på denne enheten (localStorage)</span>
+            </label>
+            ${ai.huskNøkkel ? `
+              <div class="notice notice-warn" style="margin-top:6px;">
+                Advarsel: Nøkkelen ligger nå lesbar på denne enheten under nøkkelen <code>bevisbok_key</code>. Ikke bruk dette på delte maskiner.
+              </div>
+            ` : ""}
+
+            <div class="actions-row" style="margin-top:8px; margin-bottom:16px;">
+              <button type="button" class="btn btn-danger ${isArmed(deleteKeyArm) ? "armed" : ""}" id="btn-delete-key">
+                ${isArmed(deleteKeyArm) ? "Trykk igjen for å slette nøkkel" : "Slett nøkkel"}
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="glm-endpoint-select">Endepunkt</label>
+              <select id="glm-endpoint-select" class="select">
+                <option value="intl" ${ai.endepunktType === "intl" ? "selected" : ""}>Internasjonal (${esc(CONFIG.GLM_ENDPOINT)})</option>
+                <option value="cn" ${ai.endepunktType === "cn" ? "selected" : ""}>Kina (${esc(CONFIG.GLM_ENDPOINT_CN)})</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="glm-model-input">Modellnavn</label>
+              <input id="glm-model-input" class="input mono" type="text" value="${esc(ai.modell || CONFIG.GLM_MODEL)}" />
+              <span class="field-hint">Standard: ${esc(CONFIG.GLM_MODEL)}. Reserveliste: ${esc(CONFIG.GLM_FALLBACK_MODELS.join(", "))}</span>
+            </div>
+
+            <div class="field">
+              <label for="glm-mode-select">Modus</label>
+              <select id="glm-mode-select" class="select">
+                <option value="direkte" ${ai.modus === "direkte" ? "selected" : ""}>Direkte (fra nettleser til Z.ai)</option>
+                <option value="proxy" ${ai.modus === "proxy" ? "selected" : ""}>Proxy (egen proxy-URL)</option>
+              </select>
+            </div>
+
+            ${ai.modus === "proxy" ? `
+              <div class="field">
+                <label for="glm-proxy-url">Proxy-URL</label>
+                <input id="glm-proxy-url" class="input mono" type="url" value="${esc(ai.proxyUrl)}" placeholder="https://din-proxy.workers.dev" />
+              </div>
+            ` : ""}
+
+            <button type="button" class="btn btn-primary btn-block" id="btn-test-glm">Test tilkobling</button>
+
+            ${connectionTestState.status !== "idle" ? `
+              <div class="notice ${
+                connectionTestState.status === "ok" ? "notice-ok" :
+                connectionTestState.status === "error" ? "notice-danger" : ""
+              }" style="margin-top:12px;">
+                ${esc(connectionTestState.message)}
+              </div>
+            ` : ""}
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">System og vedlikehold</h2>
+            <p class="field-hint" style="margin-bottom:14px;">
+              Alle statusregler ligger i CONFIG øverst i filen. Du kan også kjøre de innebygde enhetstestene ved å holde inne på tittelen «Bevisbok» øverst, eller bruke knappen under.
+            </p>
+            <div class="actions-row" style="margin-top:0;">
+              <button type="button" class="btn" id="btn-run-tests-settings">Kjør enhetstester</button>
+              <button type="button" class="btn" id="btn-open-revisions-settings">Vis revisjonslogg (${store.revisjoner.length})</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Hendelseshåndtering per visning
+    // =========================================================================
+    function attachViewHandlers() {
+      // Generelle tab-hopp
+      document.querySelectorAll("[data-goto-tab]").forEach((el) => {
+        el.onclick = () => {
+          currentTab = el.dataset.gotoTab;
+          render();
+        };
+      });
+
+      // Eksportknapper (brukes i flere visninger)
+      document.querySelectorAll("[data-export-case-json]").forEach((el) => {
+        el.onclick = () => {
+          const payload = buildSafeExportPayload(el.dataset.exportCaseJson);
+          if (!payload) return;
+          downloadTextFile(`bevisbok-sak-${el.dataset.exportCaseJson}.json`, JSON.stringify(payload, null, 2), "application/json");
+        };
+      });
+      document.querySelectorAll("[data-export-case-md]").forEach((el) => {
+        el.onclick = () => {
+          const md = exportCaseMarkdown(el.dataset.exportCaseMd);
+          downloadTextFile(`bevisbok-rapport-${el.dataset.exportCaseMd}.md`, md, "text/markdown");
+        };
+      });
+
+      if (currentTab === "saker") attachCasesHandlers();
+      else if (currentTab === "pastander") attachClaimsHandlers();
+      else if (currentTab === "bevis") attachEvidenceHandlers();
+      else if (currentTab === "innstillinger") attachSettingsHandlers();
+    }
+
+    function attachCasesHandlers() {
+      const revAllBtn = document.getElementById("btn-open-all-revisions");
+      if (revAllBtn) revAllBtn.onclick = () => showRevisionModal(null);
+
+      const toggleArchBtn = document.getElementById("btn-toggle-archived-cases");
+      if (toggleArchBtn) toggleArchBtn.onclick = () => {
+        showArchivedCases = !showArchivedCases;
+        render();
+      };
+
+      bindTagPicker(
+        "case-draft-tags-picker",
+        () => selectedCaseDraftTags,
+        (next) => { selectedCaseDraftTags = next; }
+      );
+
+      const createForm = document.getElementById("form-create-case");
+      if (createForm) {
+        createForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const tittel = document.getElementById("case-title-input").value.trim();
+          const tekst = document.getElementById("case-text-input").value;
+          if (!tittel || !tekst.trim()) return;
+          const tags = collectPendingTagsFromPicker("case-draft-tags-picker", selectedCaseDraftTags);
+          const hash = await computeSha256(tekst);
+          const now = nowIso();
+          const sak = {
+            id: genId("sak"),
+            tittel,
+            tekst,
+            hash,
+            lengde: tekst.length,
+            opprettet: now,
+            endret: now,
+            tags,
+            arkivert: false
+          };
+          store.saker.unshift(sak);
+          store.aktivSakId = sak.id;
+          store.aktivPåstandId = null;
+          selectedCaseDraftTags = [];
+          localCandidates = [];
+          addRevision(sak.id, "Opprettet sak", null, `${tittel} (${tekst.length} tegn, ${hash.slice(0, 10)}…)`);
+          saveStore();
+          currentTab = "pastander";
+          render();
+        };
+      }
+
+      const sampleBtn = document.getElementById("btn-load-sample-case");
+      if (sampleBtn) {
+        sampleBtn.onclick = async () => {
+          const tittel = "Eksempel: Kommunal pressemelding om drikkevann";
+          const tekst = "Alle målinger i 2026 viser at drikkevannet i Nordby kommune alltid holder høyeste kvalitet.\nDet er klart at det nye renseanlegget har redusert energibruken med 35 prosent siden januar.\nIngen innbyggere trenger å bekymre seg for fremtidige avbrudd, og prisen vil ikke øke neste år.";
+          const hash = await computeSha256(tekst);
+          const now = nowIso();
+          const sak = {
+            id: genId("sak"),
+            tittel,
+            tekst,
+            hash,
+            lengde: tekst.length,
+            opprettet: now,
+            endret: now,
+            tags: ["Klima", "Tall/Statistikk"],
+            arkivert: false
+          };
+          store.saker.unshift(sak);
+          store.aktivSakId = sak.id;
+          store.aktivPåstandId = null;
+          localCandidates = extractLocalClaimCandidates(tekst, []);
+          addRevision(sak.id, "Opprettet eksempelsak", null, tittel);
+          saveStore();
+          currentTab = "pastander";
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-open-case]").forEach((btn) => {
+        btn.onclick = () => {
+          store.aktivSakId = btn.dataset.openCase;
+          store.aktivPåstandId = null;
+          localCandidates = [];
+          saveStore();
+          currentTab = "pastander";
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-edit-case]").forEach((btn) => {
+        btn.onclick = () => {
+          const sak = store.saker.find((s) => s.id === btn.dataset.editCase);
+          if (!sak) return;
+          let modalTags = normalizeTagsArray(sak.tags);
+          openModal("Rediger sak", `
+            <form id="form-edit-case-modal">
+              <div class="field">
+                <label for="edit-case-title">Tittel</label>
+                <input id="edit-case-title" class="input" type="text" value="${esc(sak.tittel)}" required />
+              </div>
+              <div class="field">
+                <label for="edit-case-text">Tekst (ny SHA-256-hash beregnes automatisk)</label>
+                <textarea id="edit-case-text" class="textarea" required>${esc(sak.tekst)}</textarea>
+              </div>
+              <div class="field">
+                <label>Tags til saken (valgfritt)</label>
+                ${renderTagPickerHtml("edit-case-tags-picker", modalTags)}
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Lagre endringer</button>
+            </form>
+          `, () => {
+            bindTagPicker(
+              "edit-case-tags-picker",
+              () => modalTags,
+              (next) => { modalTags = next; }
+            );
+            document.getElementById("form-edit-case-modal").onsubmit = async (e) => {
+              e.preventDefault();
+              const newTitle = document.getElementById("edit-case-title").value.trim();
+              const newText = document.getElementById("edit-case-text").value;
+              if (!newTitle || !newText.trim()) return;
+              const finalTags = collectPendingTagsFromPicker("edit-case-tags-picker", modalTags);
+              const oldSummary = `${sak.tittel} (hash ${sak.hash.slice(0, 8)})`;
+              const newHash = await computeSha256(newText);
+              sak.tittel = newTitle;
+              sak.tekst = newText;
+              sak.hash = newHash;
+              sak.lengde = newText.length;
+              sak.tags = finalTags;
+              sak.endret = nowIso();
+              addRevision(sak.id, "Endret sak", oldSummary, `${newTitle} (hash ${newHash.slice(0, 8)}, tags: ${finalTags.join(", ") || "ingen"})`);
+              saveStore();
+              closeModal();
+              render();
+            };
+          });
+        };
+      });
+
+      document.querySelectorAll("[data-case-revisions]").forEach((btn) => {
+        btn.onclick = () => showRevisionModal(btn.dataset.caseRevisions);
+      });
+
+      document.querySelectorAll("[data-archive-case]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.archiveCase;
+          handleTwoTap("archive_case_" + id, () => {
+            const sak = store.saker.find((s) => s.id === id);
+            if (!sak) return;
+            sak.arkivert = true;
+            sak.endret = nowIso();
+            if (store.aktivSakId === id) {
+              const nextActive = store.saker.find((s) => !s.arkivert);
+              store.aktivSakId = nextActive ? nextActive.id : null;
+              store.aktivPåstandId = null;
+            }
+            addRevision(id, "Arkiverte sak", "aktiv", "arkivert");
+            saveStore();
+            render();
+          });
+        };
+      });
+
+      document.querySelectorAll("[data-restore-case]").forEach((btn) => {
+        btn.onclick = () => {
+          const sak = store.saker.find((s) => s.id === btn.dataset.restoreCase);
+          if (!sak) return;
+          sak.arkivert = false;
+          sak.endret = nowIso();
+          addRevision(sak.id, "Gjenopprettet sak", "arkivert", "aktiv");
+          saveStore();
+          render();
+        };
+      });
+
+      const fullExportBtn = document.getElementById("btn-export-full-json");
+      if (fullExportBtn) {
+        fullExportBtn.onclick = () => {
+          const payload = buildSafeExportPayload(null);
+          downloadTextFile("bevisbok-sikkerhetskopi.json", JSON.stringify(payload, null, 2), "application/json");
+        };
+      }
+
+      const fileInput = document.getElementById("import-json-file");
+      if (fileInput) {
+        fileInput.onchange = async () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          try {
+            const txt = await file.text();
+            const parsed = JSON.parse(txt);
+            importCandidate = validateImportPayload(parsed);
+          } catch (_) {
+            importCandidate = { ok: false, error: "Ugyldig JSON-fil. Kunne ikke lese teksten som JSON." };
+          }
+          render();
+        };
+      }
+
+      const applyImportBtn = document.getElementById("btn-apply-import");
+      if (applyImportBtn) {
+        applyImportBtn.onclick = () => {
+          if (!importCandidate || !importCandidate.ok) return;
+          handleTwoTap("confirm_import_json", () => {
+            applyValidatedImport(importCandidate);
+            importCandidate = null;
+            render();
+          });
+        };
+      }
+
+      const cancelImportBtn = document.getElementById("btn-cancel-import");
+      if (cancelImportBtn) {
+        cancelImportBtn.onclick = () => {
+          importCandidate = null;
+          render();
+        };
+      }
+    }
+
+    function attachClaimsHandlers() {
+      const reader = document.getElementById("case-reader");
+      const excerptInput = document.getElementById("claim-excerpt-input");
+
+      const captureSelection = () => {
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.isCollapsed) return false;
+        const txt = sel.toString().trim();
+        if (!txt) return false;
+        if (reader && reader.contains(sel.anchorNode)) {
+          excerptInput.value = txt;
+          return true;
+        }
+        return false;
+      };
+
+      const useSelBtn = document.getElementById("btn-use-selection");
+      if (useSelBtn) {
+        useSelBtn.onclick = () => {
+          const ok = captureSelection();
+          if (!ok && excerptInput && !excerptInput.value) {
+            openModal("Velg tekst først", "<p>Marker en tekstbit inne i lesefeltet, eller trykk direkte på et avsnitt for å kopiere det inn som utdrag.</p>");
+          }
+        };
+      }
+
+      document.querySelectorAll("[data-para-idx]").forEach((para) => {
+        para.onclick = () => {
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+            captureSelection();
+            return;
+          }
+          if (excerptInput) {
+            excerptInput.value = para.textContent.trim();
+          }
+        };
+      });
+
+      bindTagPicker(
+        "claim-draft-tags-picker",
+        () => selectedClaimDraftTags,
+        (next) => { selectedClaimDraftTags = next; }
+      );
+
+      const addForm = document.getElementById("form-add-claim");
+      if (addForm) {
+        addForm.onsubmit = (e) => {
+          e.preventDefault();
+          const activeCase = getActiveCase();
+          if (!activeCase) return;
+          const utdrag = document.getElementById("claim-excerpt-input").value.trim();
+          const formulering = document.getElementById("claim-text-input").value.trim();
+          const type = document.getElementById("claim-type-select").value;
+          if (!formulering) return;
+          const tags = collectPendingTagsFromPicker("claim-draft-tags-picker", selectedClaimDraftTags);
+
+          const påstand = {
+            id: genId("pas"),
+            sakId: activeCase.id,
+            utdrag,
+            formulering,
+            type,
+            tags,
+            sterktSpråk: detectStrongLanguage(formulering + " " + utdrag),
+            opprinnelse: "bruker",
+            opprettet: nowIso(),
+            arkivert: false
+          };
+          store.påstander.push(påstand);
+          store.aktivPåstandId = påstand.id;
+          selectedClaimDraftTags = [];
+          activeCase.endret = nowIso();
+          addRevision(activeCase.id, "La til påstand", null, formulering);
+          saveStore();
+          render();
+        };
+      }
+
+      const autoSplitBtn = document.getElementById("btn-auto-split-local");
+      if (autoSplitBtn) {
+        autoSplitBtn.onclick = () => {
+          const activeCase = getActiveCase();
+          if (!activeCase) return;
+          const existing = store.påstander.filter((p) => p.sakId === activeCase.id && !p.arkivert);
+          localCandidates = extractLocalClaimCandidates(activeCase.tekst, existing);
+          if (localCandidates.length === 0) {
+            openModal("Ingen nye setninger funnet", "<p>Alle setninger over minstegrensen er allerede lagt til som påstander, eller teksten kunne ikke deles videre.</p>");
+          } else {
+            render();
+          }
+        };
+      }
+
+      const clearCandsBtn = document.getElementById("btn-clear-cands");
+      if (clearCandsBtn) {
+        clearCandsBtn.onclick = () => {
+          localCandidates = [];
+          render();
+        };
+      }
+
+      const acceptCand = (cand) => {
+        const activeCase = getActiveCase();
+        if (!activeCase || !cand) return;
+        const påstand = {
+          id: genId("pas"),
+          sakId: activeCase.id,
+          utdrag: cand.utdrag,
+          formulering: cand.formulering,
+          type: cand.type || "faktapåstand",
+          tags: [],
+          sterktSpråk: detectStrongLanguage(cand.formulering + " " + cand.utdrag),
+          opprinnelse: "bruker",
+          opprettet: nowIso(),
+          arkivert: false
+        };
+        store.påstander.push(påstand);
+        store.aktivPåstandId = påstand.id;
+        activeCase.endret = nowIso();
+        addRevision(activeCase.id, "La til påstand fra lokal oppdeling", null, cand.formulering);
+      };
+
+      document.querySelectorAll("[data-accept-cand]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.acceptCand;
+          const cand = localCandidates.find((c) => c.id === id);
+          if (!cand) return;
+          acceptCand(cand);
+          localCandidates = localCandidates.filter((c) => c.id !== id);
+          saveStore();
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-dismiss-cand]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.dismissCand;
+          localCandidates = localCandidates.filter((c) => c.id !== id);
+          render();
+        };
+      });
+
+      const acceptAllBtn = document.getElementById("btn-accept-all-cands");
+      if (acceptAllBtn) {
+        acceptAllBtn.onclick = () => {
+          localCandidates.forEach(acceptCand);
+          localCandidates = [];
+          saveStore();
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-claims-filter]").forEach((btn) => {
+        btn.onclick = () => {
+          claimsFilter = btn.dataset.claimsFilter;
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-tag-filter]").forEach((btn) => {
+        btn.onclick = () => {
+          const next = btn.dataset.tagFilter || "";
+          claimsTagFilter = claimsTagFilter.toLowerCase() === next.toLowerCase() ? "" : next;
+          render();
+        };
+      });
+
+      const toggleArchBtn = document.getElementById("btn-toggle-archived-claims");
+      if (toggleArchBtn) {
+        toggleArchBtn.onclick = () => {
+          showArchivedClaims = !showArchivedClaims;
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-open-claim-evidence]").forEach((el) => {
+        el.onclick = () => {
+          store.aktivPåstandId = el.dataset.openClaimEvidence;
+          saveStore();
+          currentTab = "bevis";
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-archive-claim]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.archiveClaim;
+          handleTwoTap("archive_claim_" + id, () => {
+            const p = store.påstander.find((x) => x.id === id);
+            if (!p) return;
+            p.arkivert = true;
+            if (store.aktivPåstandId === id) store.aktivPåstandId = null;
+            addRevision(p.sakId, "Arkiverte påstand", p.formulering, "arkivert");
+            saveStore();
+            render();
+          });
+        };
+      });
+
+      document.querySelectorAll("[data-restore-claim]").forEach((btn) => {
+        btn.onclick = () => {
+          const p = store.påstander.find((x) => x.id === btn.dataset.restoreClaim);
+          if (!p) return;
+          p.arkivert = false;
+          addRevision(p.sakId, "Gjenopprettet påstand", "arkivert", p.formulering);
+          saveStore();
+          render();
+        };
+      });
+    }
+
+    function attachEvidenceHandlers() {
+      const claimSelect = document.getElementById("evidence-claim-select");
+      if (claimSelect) {
+        claimSelect.onchange = () => {
+          store.aktivPåstandId = claimSelect.value;
+          copyFeedbackText = "";
+          saveStore();
+          render();
+        };
+      }
+
+      const copyBtn = document.getElementById("btn-copy-claim-search");
+      if (copyBtn) {
+        copyBtn.onclick = async () => {
+          const c = getActiveClaim();
+          if (!c) return;
+          const text = c.formulering || c.utdrag || "";
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              copyFeedbackText = "Kopiert til utklippstavlen.";
+            } else {
+              copyFeedbackText = "Kopiering støttes ikke her.";
+            }
+          } catch (_) {
+            copyFeedbackText = "Kunne ikke kopiere automatisk.";
+          }
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-ev-sub]").forEach((btn) => {
+        btn.onclick = () => {
+          currentEvidenceSubTab = btn.dataset.evSub;
+          render();
+        };
+      });
+
+      const activeCase = getActiveCase();
+      const claim = getActiveClaim();
+      if (!activeCase || !claim) return;
+
+      bindTagPicker(
+        "bevis-claim-tags-picker",
+        () => claim.tags || [],
+        (next) => {
+          const before = (claim.tags || []).join(", ") || "ingen";
+          claim.tags = normalizeTagsArray(next);
+          const after = claim.tags.join(", ") || "ingen";
+          activeCase.endret = nowIso();
+          addRevision(activeCase.id, "Endret tags på påstand", before, after);
+          saveStore();
+        },
+        (next) => {
+          const summaryEl = document.getElementById("bevis-claim-tags-summary");
+          if (summaryEl) {
+            summaryEl.textContent = next.length > 0 ? "Valgte tags: " + next.join(" · ") : "Ingen tags valgt ennå.";
+          }
+        }
+      );
+
+      bindTagPicker(
+        "source-draft-tags-picker",
+        () => selectedSourceDraftTags,
+        (next) => { selectedSourceDraftTags = next; }
+      );
+
+      bindTagPicker(
+        "obs-draft-tags-picker",
+        () => selectedObsDraftTags,
+        (next) => { selectedObsDraftTags = next; }
+      );
+
+      const srcUrlInput = document.getElementById("src-url");
+      const srcTypeSelect = document.getElementById("src-type");
+      const srcPubInput = document.getElementById("src-publisher");
+      const srcUrlHint = document.getElementById("src-url-hint");
+      if (srcUrlInput) {
+        srcUrlInput.oninput = () => {
+          const hint = inferSourceHintsFromUrl(srcUrlInput.value);
+          if (hint.kildetype && srcTypeSelect) {
+            srcTypeSelect.value = hint.kildetype;
+          }
+          if (hint.utgiver && srcPubInput && !srcPubInput.dataset.userEdited) {
+            srcPubInput.value = hint.utgiver;
+          }
+          if (srcUrlHint) {
+            srcUrlHint.textContent = hint.hintNote || "";
+          }
+        };
+      }
+      if (srcPubInput) {
+        srcPubInput.oninput = () => {
+          srcPubInput.dataset.userEdited = srcPubInput.value.trim() ? "1" : "";
+        };
+      }
+
+      const srcForm = document.getElementById("form-add-source");
+      if (srcForm) {
+        srcForm.onsubmit = (e) => {
+          e.preventDefault();
+          const kildetype = document.getElementById("src-type").value;
+          const utgiver = document.getElementById("src-publisher").value.trim();
+          const url = document.getElementById("src-url").value.trim();
+          const dato = document.getElementById("src-date").value;
+          const sjekketAvBruker = document.getElementById("src-checked").checked;
+          const notat = document.getElementById("src-note").value.trim();
+          const tags = collectPendingTagsFromPicker("source-draft-tags-picker", selectedSourceDraftTags);
+
+          const kilde = {
+            id: genId("kil"),
+            påstandId: claim.id,
+            url,
+            utgiver,
+            dato,
+            kildetype,
+            tags,
+            sjekketAvBruker,
+            notat,
+            arkivert: false,
+            opprettet: nowIso()
+          };
+          store.kilder.push(kilde);
+          selectedSourceDraftTags = [];
+          activeCase.endret = nowIso();
+          addRevision(activeCase.id, "La til kilde på påstand", claim.formulering, `${kildetype}: ${utgiver} (${dato})`);
+          saveStore();
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-toggle-source-checked]").forEach((chk) => {
+        chk.onchange = () => {
+          const k = store.kilder.find((x) => x.id === chk.dataset.toggleSourceChecked);
+          if (!k) return;
+          const before = k.sjekketAvBruker;
+          k.sjekketAvBruker = chk.checked;
+          activeCase.endret = nowIso();
+          addRevision(activeCase.id, "Endret kildesjekk-status", `${k.utgiver}: ${before}`, `${k.utgiver}: ${k.sjekketAvBruker}`);
+          saveStore();
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-archive-source]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.archiveSource;
+          handleTwoTap("archive_source_" + id, () => {
+            const k = store.kilder.find((x) => x.id === id);
+            if (!k) return;
+            k.arkivert = true;
+            activeCase.endret = nowIso();
+            addRevision(activeCase.id, "Arkiverte kilde", k.utgiver, "arkivert");
+            saveStore();
+            render();
+          });
+        };
+      });
+
+      const obsForm = document.getElementById("form-add-observation");
+      if (obsForm) {
+        obsForm.onsubmit = (e) => {
+          e.preventDefault();
+          const tidspunkt = document.getElementById("obs-time").value;
+          const beskrivelse = document.getElementById("obs-desc").value.trim();
+          const vedleggNotat = document.getElementById("obs-attach").value.trim();
+          if (!tidspunkt || !beskrivelse) return;
+          const tags = collectPendingTagsFromPicker("obs-draft-tags-picker", selectedObsDraftTags);
+          store.observasjoner.push({
+            id: genId("obs"),
+            påstandId: claim.id,
+            tidspunkt,
+            beskrivelse,
+            vedleggNotat,
+            tags,
+            arkivert: false,
+            opprettet: nowIso()
+          });
+          selectedObsDraftTags = [];
+          activeCase.endret = nowIso();
+          addRevision(activeCase.id, "La til observasjon", claim.formulering, tidspunkt);
+          saveStore();
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-archive-obs]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.archiveObs;
+          handleTwoTap("archive_obs_" + id, () => {
+            const o = store.observasjoner.find((x) => x.id === id);
+            if (!o) return;
+            o.arkivert = true;
+            activeCase.endret = nowIso();
+            addRevision(activeCase.id, "Arkiverte observasjon", o.tidspunkt, "arkivert");
+            saveStore();
+            render();
+          });
+        };
+      });
+
+      const infForm = document.getElementById("form-add-inference");
+      if (infForm) {
+        infForm.onsubmit = (e) => {
+          e.preventDefault();
+          const checked = Array.from(infForm.querySelectorAll('input[name="inf-support"]:checked')).map((el) => el.value);
+          const begrunnelse = document.getElementById("inf-reason").value.trim();
+          if (checked.length === 0) {
+            openModal("Mangler støttepåstand", "<p>Velg minst én støttepåstand som denne slutningen bygger på.</p>");
+            return;
+          }
+          store.slutninger.push({
+            id: genId("slu"),
+            påstandId: claim.id,
+            støttetAv: checked,
+            begrunnelse,
+            arkivert: false,
+            opprettet: nowIso()
+          });
+          activeCase.endret = nowIso();
+          addRevision(activeCase.id, "La til slutning", claim.formulering, `${checked.length} støttepåstand(er)`);
+          saveStore();
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-archive-inf]").forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.archiveInf;
+          handleTwoTap("archive_inf_" + id, () => {
+            const sl = store.slutninger.find((x) => x.id === id);
+            if (!sl) return;
+            sl.arkivert = true;
+            activeCase.endret = nowIso();
+            addRevision(activeCase.id, "Arkiverte slutning", sl.begrunnelse, "arkivert");
+            saveStore();
+            render();
+          });
+        };
+      });
+    }
+
+    function attachSettingsHandlers() {
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.onclick = () => {
+          store.tema = btn.dataset.setTheme === "light" ? "light" : "dark";
+          saveStore();
+          render();
+        };
+      });
+
+      const helpBtn = document.getElementById("btn-ai-help");
+      if (helpBtn) helpBtn.onclick = showHelpModal;
+
+      const keyInput = document.getElementById("glm-api-key");
+      const rememberChk = document.getElementById("glm-remember-key");
+      const visBtn = document.getElementById("btn-toggle-key-vis");
+
+      if (visBtn && keyInput) {
+        visBtn.onclick = () => {
+          keyInput.type = keyInput.type === "password" ? "text" : "password";
+        };
+      }
+      if (keyInput) {
+        keyInput.oninput = () => {
+          setApiKey(keyInput.value, store.aiInnstillinger.huskNøkkel);
+        };
+      }
+      if (rememberChk) {
+        rememberChk.onchange = () => {
+          store.aiInnstillinger.huskNøkkel = rememberChk.checked;
+          setApiKey(keyInput ? keyInput.value : getApiKey(), rememberChk.checked);
+          saveStore();
+          render();
+        };
+      }
+
+      const delKeyBtn = document.getElementById("btn-delete-key");
+      if (delKeyBtn) {
+        delKeyBtn.onclick = () => {
+          handleTwoTap("delete_api_key", () => {
+            deleteApiKeyEverywhere();
+            connectionTestState = { status: "idle", message: "" };
+            render();
+          });
+        };
+      }
+
+      const epSelect = document.getElementById("glm-endpoint-select");
+      if (epSelect) {
+        epSelect.onchange = () => {
+          store.aiInnstillinger.endepunktType = epSelect.value === "cn" ? "cn" : "intl";
+          saveStore();
+        };
+      }
+
+      const modelInput = document.getElementById("glm-model-input");
+      if (modelInput) {
+        modelInput.oninput = () => {
+          store.aiInnstillinger.modell = modelInput.value;
+          saveStore();
+        };
+      }
+
+      const modeSelect = document.getElementById("glm-mode-select");
+      if (modeSelect) {
+        modeSelect.onchange = () => {
+          store.aiInnstillinger.modus = modeSelect.value === "proxy" ? "proxy" : "direkte";
+          saveStore();
+          render();
+        };
+      }
+
+      const proxyInput = document.getElementById("glm-proxy-url");
+      if (proxyInput) {
+        proxyInput.oninput = () => {
+          store.aiInnstillinger.proxyUrl = proxyInput.value;
+          saveStore();
+        };
+      }
+
+      const testBtn = document.getElementById("btn-test-glm");
+      if (testBtn) {
+        testBtn.onclick = () => {
+          testGlmConnection();
+        };
+      }
+
+      const runTestsBtn = document.getElementById("btn-run-tests-settings");
+      if (runTestsBtn) runTestsBtn.onclick = showUnitTestsModal;
+
+      const openRevBtn = document.getElementById("btn-open-revisions-settings");
+      if (openRevBtn) openRevBtn.onclick = () => showRevisionModal(null);
+    }
+
+    // =========================================================================
+    // Initialisering, fanebytte og langt trykk på tittelen
+    // =========================================================================
+    function setupGlobalListeners() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          currentTab = btn.dataset.tab;
+          render();
+        };
+      });
+
+      const titleEl = document.getElementById("app-title");
+      let pressTimer = null;
+
+      const startPress = () => {
+        if (pressTimer) clearTimeout(pressTimer);
+        pressTimer = setTimeout(() => {
+          pressTimer = null;
+          showUnitTestsModal();
+        }, CONFIG.LONG_PRESS_MS);
+      };
+
+      const cancelPress = () => {
+        if (pressTimer) {
+          clearTimeout(pressTimer);
+          pressTimer = null;
+        }
+      };
+
+      titleEl.addEventListener("pointerdown", startPress);
+      titleEl.addEventListener("pointerup", cancelPress);
+      titleEl.addEventListener("pointerleave", cancelPress);
+      titleEl.addEventListener("pointercancel", cancelPress);
+      titleEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.shiftKey) {
+          showUnitTestsModal();
+        }
+      });
+
+      window.addEventListener("online", render);
+      window.addEventListener("offline", render);
+    }
+
+    loadStore();
+    setupGlobalListeners();
+    render();
+  })();
+  </script>
+</body>
+</html>

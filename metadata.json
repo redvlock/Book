@@ -1,0 +1,6 @@
+{
+  "name": "Bevisbok",
+  "description": "Mobilfokusert PWA for strukturert faktasjekk, kildevurdering og regelstyrt bevisstatus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
